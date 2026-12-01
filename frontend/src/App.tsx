@@ -9,6 +9,7 @@ import SkillsSection from "./sections/SkillsSection";
 import ProjectsSection from "./sections/ProjectsSection";
 import ExperienceSection from "./sections/ExperienceSection";
 import SystemsSection from "./sections/SystemsSection";
+import CertificatesSection from "./sections/CertificatesSection";
 import ContactSection from "./sections/ContactSection";
 import ResumeSection from "./sections/ResumeSection";
 import { useGsapAnimations } from "./hooks/useGsapAnimations";
@@ -63,6 +64,7 @@ export default function App() {
         <ProjectsSection />
         <ExperienceSection />
         <SystemsSection />
+        <CertificatesSection />
         <ResumeSection />
         <ContactSection />
       </main>

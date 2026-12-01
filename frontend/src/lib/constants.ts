@@ -146,3 +146,119 @@ export const projects: Project[] = [
         position: 1,
     },
 ];
+
+export type CertificateCategory = "Technical & Training" | "Competitions" | "Leadership & Events";
+
+export type Certificate = {
+    id: string;
+    title: string;
+    issuer: string;
+    date: string;
+    category: CertificateCategory;
+    description: string;
+    image: string;
+    badge?: string;
+};
+
+export const certificates: Certificate[] = [
+    {
+        id: "thinknext-mern-stack",
+        title: "MERN Stack Industrial Training",
+        issuer: "ThinkNEXT Technologies Pvt. Ltd.",
+        date: "May – Jul 2024",
+        category: "Technical & Training",
+        badge: "Grade A",
+        description: "Completed 6-week Industrial Training Program in MERN Stack (Certificate ID: 116181).",
+        image: "/images/certificates/thinknext-mern-stack.jpeg",
+    },
+    {
+        id: "tachathon-2k25",
+        title: "TACHATHON 2K25 Hackathon",
+        issuer: "CGC Landran (Dept. of Training)",
+        date: "Mar 2025",
+        category: "Competitions",
+        badge: "Hackathon",
+        description: "Certificate of Appreciation for contributing to the Inter-departmental Hackathon Event.",
+        image: "/images/certificates/tachathon-2k25.jpeg",
+    },
+    {
+        id: "career-sprint-2k24",
+        title: "Career Sprint — Placement Challenge 2K24",
+        issuer: "CGC Landran (Dept. of Training)",
+        date: "Sep 2024",
+        category: "Competitions",
+        badge: "Appreciation",
+        description: "Recognized for outstanding contribution in the Inter-Departmental Placement Challenge.",
+        image: "/images/certificates/career-sprint-2k24.jpeg",
+    },
+    {
+        id: "alfaaz-2k24",
+        title: "ALFAAZ 2K24",
+        issuer: "Flaming Desire Club, CEC CGC Landran",
+        date: "Mar 2024",
+        category: "Leadership & Events",
+        badge: "Participation",
+        description: "Certificate of Participation in ALFAAZ 2K24 organized by Flaming Desire Club.",
+        image: "/images/certificates/alfaaz-2k24.jpeg",
+    },
+    {
+        id: "gd-talkathon-2024",
+        title: "GD-TALKATHON 2024",
+        issuer: "CGC Landran (Dept. of Training)",
+        date: "Feb 2024",
+        category: "Competitions",
+        badge: "Appreciation",
+        description: "Certificate of Appreciation for contribution to the Inter-departmental Group Discussion Talkathon.",
+        image: "/images/certificates/gd-talkathon-2024.jpeg",
+    },
+    {
+        id: "literature-fest-coordination-2024",
+        title: "Literature Festival — Coordination",
+        issuer: "CGC Landran & The Great Indian Book Tour",
+        date: "Feb 2024",
+        category: "Leadership & Events",
+        badge: "Coordinator",
+        description: "Certificate of Coordination for organizing and supporting the Literature Festival.",
+        image: "/images/certificates/literature-fest-coordination-2024.jpeg",
+    },
+    {
+        id: "literature-workshop-poet-writing-2024",
+        title: "Literature Workshop — Poet Writing",
+        issuer: "CGC Landran & The Great Indian Book Tour",
+        date: "Feb 2024",
+        category: "Leadership & Events",
+        badge: "Workshop",
+        description: "Certificate of Participation for attending the Poet Writing literature workshop.",
+        image: "/images/certificates/literature-workshop-poet-writing-2024.jpeg",
+    },
+    {
+        id: "parivartan-2k23",
+        title: "PARIVARTAN 2K23 — National Techno Cultural Fest",
+        issuer: "Chandigarh Group of Colleges, Landran",
+        date: "2023",
+        category: "Leadership & Events",
+        badge: "Organizer",
+        description: "Certificate of Appreciation for helping organize the National Techno Cultural Fest.",
+        image: "/images/certificates/parivartan-2k23.jpeg",
+    },
+    {
+        id: "gd-everest-2k23",
+        title: "GD EVEREST — I am the One 2K23",
+        issuer: "CGC Landran (Dept. of Training)",
+        date: "Oct 2023",
+        category: "Competitions",
+        badge: "Appreciation",
+        description: "Certificate of Appreciation for contribution in the Inter-departmental Group Discussion Competition.",
+        image: "/images/certificates/gd-everest-2k23.jpeg",
+    },
+    {
+        id: "national-science-day-2k23",
+        title: "National Science Day 2K23 — BEE Project",
+        issuer: "CEC CGC Landran (Dept. of Student Welfare)",
+        date: "Feb 2023",
+        category: "Technical & Training",
+        badge: "Project",
+        description: "Participated in the Applied Sciences – BEE Project competition on National Science Day.",
+        image: "/images/certificates/national-science-day-2k23.jpeg",
+    },
+];
