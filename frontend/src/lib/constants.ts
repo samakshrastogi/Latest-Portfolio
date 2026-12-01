@@ -154,6 +154,7 @@ export type Certificate = {
     title: string;
     issuer: string;
     date: string;
+    issuedAt: string;
     category: CertificateCategory;
     description: string;
     image: string;
@@ -162,20 +163,11 @@ export type Certificate = {
 
 export const certificates: Certificate[] = [
     {
-        id: "thinknext-mern-stack",
-        title: "MERN Stack Industrial Training",
-        issuer: "ThinkNEXT Technologies Pvt. Ltd.",
-        date: "May – Jul 2024",
-        category: "Technical & Training",
-        badge: "Grade A",
-        description: "Completed 6-week Industrial Training Program in MERN Stack (Certificate ID: 116181).",
-        image: "/images/certificates/thinknext-mern-stack.jpeg",
-    },
-    {
         id: "tachathon-2k25",
         title: "TACHATHON 2K25 Hackathon",
         issuer: "CGC Landran (Dept. of Training)",
         date: "Mar 2025",
+        issuedAt: "2025-03-24",
         category: "Competitions",
         badge: "Hackathon",
         description: "Certificate of Appreciation for contributing to the Inter-departmental Hackathon Event.",
@@ -186,16 +178,29 @@ export const certificates: Certificate[] = [
         title: "Career Sprint — Placement Challenge 2K24",
         issuer: "CGC Landran (Dept. of Training)",
         date: "Sep 2024",
+        issuedAt: "2024-09-26",
         category: "Competitions",
         badge: "Appreciation",
         description: "Recognized for outstanding contribution in the Inter-Departmental Placement Challenge.",
         image: "/images/certificates/career-sprint-2k24.jpeg",
     },
     {
+        id: "thinknext-mern-stack",
+        title: "MERN Stack Industrial Training",
+        issuer: "ThinkNEXT Technologies Pvt. Ltd.",
+        date: "May – Jul 2024",
+        issuedAt: "2024-07-12",
+        category: "Technical & Training",
+        badge: "Grade A",
+        description: "Completed 6-week Industrial Training Program in MERN Stack (Certificate ID: 116181).",
+        image: "/images/certificates/thinknext-mern-stack.jpeg",
+    },
+    {
         id: "alfaaz-2k24",
         title: "ALFAAZ 2K24",
         issuer: "Flaming Desire Club, CEC CGC Landran",
         date: "Mar 2024",
+        issuedAt: "2024-03-19",
         category: "Leadership & Events",
         badge: "Participation",
         description: "Certificate of Participation in ALFAAZ 2K24 organized by Flaming Desire Club.",
@@ -206,6 +211,7 @@ export const certificates: Certificate[] = [
         title: "GD-TALKATHON 2024",
         issuer: "CGC Landran (Dept. of Training)",
         date: "Feb 2024",
+        issuedAt: "2024-02-29",
         category: "Competitions",
         badge: "Appreciation",
         description: "Certificate of Appreciation for contribution to the Inter-departmental Group Discussion Talkathon.",
@@ -216,6 +222,7 @@ export const certificates: Certificate[] = [
         title: "Literature Festival — Coordination",
         issuer: "CGC Landran & The Great Indian Book Tour",
         date: "Feb 2024",
+        issuedAt: "2024-02-09",
         category: "Leadership & Events",
         badge: "Coordinator",
         description: "Certificate of Coordination for organizing and supporting the Literature Festival.",
@@ -226,6 +233,7 @@ export const certificates: Certificate[] = [
         title: "Literature Workshop — Poet Writing",
         issuer: "CGC Landran & The Great Indian Book Tour",
         date: "Feb 2024",
+        issuedAt: "2024-02-08",
         category: "Leadership & Events",
         badge: "Workshop",
         description: "Certificate of Participation for attending the Poet Writing literature workshop.",
@@ -236,6 +244,7 @@ export const certificates: Certificate[] = [
         title: "PARIVARTAN 2K23 — National Techno Cultural Fest",
         issuer: "Chandigarh Group of Colleges, Landran",
         date: "2023",
+        issuedAt: "2023-11-01",
         category: "Leadership & Events",
         badge: "Organizer",
         description: "Certificate of Appreciation for helping organize the National Techno Cultural Fest.",
@@ -246,6 +255,7 @@ export const certificates: Certificate[] = [
         title: "GD EVEREST — I am the One 2K23",
         issuer: "CGC Landran (Dept. of Training)",
         date: "Oct 2023",
+        issuedAt: "2023-10-13",
         category: "Competitions",
         badge: "Appreciation",
         description: "Certificate of Appreciation for contribution in the Inter-departmental Group Discussion Competition.",
@@ -256,6 +266,7 @@ export const certificates: Certificate[] = [
         title: "National Science Day 2K23 — BEE Project",
         issuer: "CEC CGC Landran (Dept. of Student Welfare)",
         date: "Feb 2023",
+        issuedAt: "2023-02-28",
         category: "Technical & Training",
         badge: "Project",
         description: "Participated in the Applied Sciences – BEE Project competition on National Science Day.",

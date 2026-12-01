@@ -21,10 +21,14 @@ export default function CertificatesSection() {
     const [showAll, setShowAll] = useState(false);
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
+    const sortedCertificates = [...certificates].sort((a, b) =>
+        b.issuedAt.localeCompare(a.issuedAt)
+    );
+
     const filteredCertificates =
         activeFilter === "All"
-            ? certificates
-            : certificates.filter((cert) => cert.category === activeFilter);
+            ? sortedCertificates
+            : sortedCertificates.filter((cert) => cert.category === activeFilter);
 
     const visibleCertificates =
         activeFilter === "All" && !showAll
