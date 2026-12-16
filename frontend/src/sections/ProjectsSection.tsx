@@ -40,7 +40,7 @@ export default function ProjectsSection() {
             {featured && <FeaturedProject project={featured} />}
 
             {secondary.length > 0 && (
-                <div className="mx-auto mt-5 grid max-w-6xl gap-4 md:grid-cols-2">
+                <div className="mt-5 grid w-full gap-4 md:grid-cols-2">
                     {secondary.map((project, idx) => (
                         <motion.article
                             key={project.id}
@@ -133,7 +133,7 @@ function FeaturedProject({ project }: { project: Project }) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="gsap-card group relative mx-auto max-w-6xl overflow-hidden rounded-2xl border border-slate-900/10 bg-white/90 p-3 sm:p-5 shadow-lg backdrop-blur-xl"
+            className="gsap-card group relative w-full overflow-hidden rounded-2xl border border-slate-900/10 bg-white/90 p-3 sm:p-5 shadow-lg backdrop-blur-xl"
         >
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-4 sm:gap-6 items-center">
                 {/* LEFT: LIVE PREVIEW IN DESKTOP FORMAT (NO ABOVE BAR) */}

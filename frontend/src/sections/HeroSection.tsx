@@ -45,7 +45,7 @@ export default function HeroSection() {
         >
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10 blur-3xl" />
 
-            <div className="relative z-20 mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)] lg:gap-16">
+            <div className="relative z-20 mx-auto grid w-full items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)] lg:gap-16">
                 <div data-gsap-hero className="order-2 max-w-3xl text-left lg:order-1">
                     <motion.h1
                         initial={{ opacity: 0, y: 40 }}
