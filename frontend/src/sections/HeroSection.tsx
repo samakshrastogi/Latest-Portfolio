@@ -115,8 +115,8 @@ export default function HeroSection() {
                         </MagneticButton>
 
                         <a
-                            href="/Samaksh-Rastogi-Resume.pdf"
-                            download="Samaksh-Rastogi-Resume.pdf"
+                            href="/Samaksh_Rastogi_Resume.pdf"
+                            download="Samaksh_Rastogi_Resume.pdf"
                             className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-900/10 bg-white px-3 py-3 text-center text-sm font-bold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 min-[380px]:px-4 sm:flex-none sm:rounded-2xl sm:px-6 sm:py-4 sm:text-base"
                         >
                             <Download size={17} /> Resume

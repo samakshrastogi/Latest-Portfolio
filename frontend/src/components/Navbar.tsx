@@ -81,7 +81,7 @@ export default function Navbar() {
                     </nav>
 
                     <div className="ml-auto flex items-center gap-2 lg:ml-0">
-                        <a href="/Samaksh-Rastogi-Resume.pdf" download="Samaksh-Rastogi-Resume.pdf" className="hidden items-center gap-2 rounded-2xl bg-slate-950 px-4 py-2.5 text-xs font-black text-white shadow-sm transition hover:bg-indigo-600 md:inline-flex">
+                        <a href="/Samaksh_Rastogi_Resume.pdf" download="Samaksh_Rastogi_Resume.pdf" className="hidden items-center gap-2 rounded-2xl bg-slate-950 px-4 py-2.5 text-xs font-black text-white shadow-sm transition hover:bg-indigo-600 md:inline-flex">
                             <Download size={15} /> Resume
                         </a>
                         {profileActions.map((action) => (
