@@ -61,7 +61,7 @@ export default function Navbar() {
     return (
         <>
             <header data-gsap-topbar className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${scrolled ? "border-slate-900/10 bg-white/85 shadow-[0_12px_40px_rgba(15,23,42,0.08)] backdrop-blur-2xl" : "border-transparent bg-white/60 backdrop-blur-xl"}`}>
-                <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 sm:px-6">
+                <div className="flex h-16 w-full items-center gap-3 px-4 sm:px-6">
                     <button type="button" onClick={() => scrollTo("hero")} className="flex min-w-fit items-center gap-2.5" aria-label="Go to portfolio home">
                         <img src={logo} alt="" className="h-9 w-9 rounded-xl object-cover shadow-sm" />
                         <span className="hidden text-sm font-black tracking-tight text-slate-950 sm:block">Samaksh Rastogi</span>
