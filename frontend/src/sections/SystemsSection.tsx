@@ -19,7 +19,7 @@ const fadeUp = {
 };
 
 const stats = [
-    { value: "3", label: "AI Workspaces", icon: <FaServer /> },
+    { value: "7+", label: "AI Modules & Engines", icon: <FaServer /> },
     { value: "100+", label: "Backend Endpoints", icon: <FaProjectDiagram /> },
     { value: "11 Mos", label: "Nokia Experience", icon: <FaCloud /> },
     { value: "20+", label: "Technologies", icon: <FaDatabase /> },

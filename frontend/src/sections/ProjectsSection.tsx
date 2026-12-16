@@ -1,30 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Layers3, Video, Globe, TrendingUp } from "lucide-react";
+import { ArrowUpRight, Layers3, Video, Briefcase, GraduationCap } from "lucide-react";
 import SectionWrapper from "../components/SectionWrapper";
 import { projects as projectData, type Project } from "../lib/constants";
-
-function getProjectPreviewUrl(project: Project) {
-    if (project.image) return project.image;
-    if (!project.live) return undefined;
-
-    const params = new URLSearchParams({
-        url: project.live,
-        screenshot: "true",
-        meta: "false",
-        embed: "screenshot.url",
-        "viewport.width": "1440",
-        "viewport.height": "900",
-        "viewport.deviceScaleFactor": "2",
-        waitForTimeout: "2500",
-    });
-    if (project.refreshPreview) params.set("force", "true");
-    return `https://api.microlink.io/?${params.toString()}`;
-}
 
 export default function ProjectsSection() {
     const projects = [...projectData].sort((a, b) => (a.position ?? 9999) - (b.position ?? 9999));
     const featured = projects.find((project) => project.featured) ?? projects[0];
+    const secondary = projects.filter((project) => project.id !== featured?.id);
 
     return (
         <SectionWrapper id="projects" variant="purple">
@@ -35,14 +18,14 @@ export default function ProjectsSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-700"
                 >
-                    <Layers3 size={12} /> Featured Project
+                    <Layers3 size={12} /> Featured Platform
                 </motion.span>
                 <motion.h2
                     initial={{ opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     className="mt-1.5 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-xl font-black text-transparent sm:text-2xl md:text-3xl"
                 >
-                    SK Control — AI Agent Orchestration Platform
+                    SK Workspace — AI-Powered Full-Stack SaaS Platform
                 </motion.h2>
                 <motion.p
                     initial={{ opacity: 0, y: 10 }}
@@ -50,42 +33,98 @@ export default function ProjectsSection() {
                     transition={{ delay: 0.05 }}
                     className="mx-auto mt-1 max-w-xl text-xs text-slate-600 sm:text-[13px]"
                 >
-                    Centralized platform managing three specialized AI-powered workspaces for video generation, website diagnostics, and digital marketing.
+                    Unified workspace integrating video automation, website diagnostics, business operations, exam preparation, and AI-powered workflows.
                 </motion.p>
             </div>
 
             {featured && <FeaturedProject project={featured} />}
+
+            {secondary.length > 0 && (
+                <div className="mx-auto mt-5 grid max-w-6xl gap-4 md:grid-cols-2">
+                    {secondary.map((project, idx) => (
+                        <motion.article
+                            key={project.id}
+                            initial={{ opacity: 0, y: 18 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: idx * 0.06 }}
+                            className="gsap-card flex flex-col justify-between rounded-2xl border border-slate-900/10 bg-white/90 p-4 shadow-md backdrop-blur-xl sm:p-5"
+                        >
+                            <div>
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">
+                                        {project.category}
+                                    </span>
+                                    <span className="rounded-full border border-slate-900/10 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                                        {project.date}
+                                    </span>
+                                </div>
+
+                                <h3 className="mt-1.5 text-lg font-black tracking-tight text-slate-950 sm:text-xl">
+                                    {project.title}
+                                </h3>
+                                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                                    {project.description}
+                                </p>
+
+                                {project.highlights && project.highlights.length > 0 && (
+                                    <ul className="mt-3 space-y-1.5">
+                                        {project.highlights.map((item) => (
+                                            <li
+                                                key={item}
+                                                className="flex items-start gap-2 text-[11px] leading-snug text-slate-700"
+                                            >
+                                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" />
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+
+                            <div className="mt-4 flex flex-wrap gap-1 border-t border-slate-900/10 pt-3">
+                                {project.tech.map((technology) => (
+                                    <span
+                                        key={technology}
+                                        className="rounded border border-slate-900/10 bg-white px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-600"
+                                    >
+                                        {technology}
+                                    </span>
+                                ))}
+                            </div>
+                        </motion.article>
+                    ))}
+                </div>
+            )}
         </SectionWrapper>
     );
 }
 
 function FeaturedProject({ project }: { project: Project }) {
-    const preview = getProjectPreviewUrl(project);
-
     const workspaces = [
         {
             num: "01",
             icon: Video,
             name: "Shorts Studio",
-            badge: "AI Video",
+            badge: "Video Automation",
             color: "text-rose-600 bg-rose-50 border-rose-200",
-            desc: "AI video workflows converting long-form videos to short clips with highlight ID & smart framing.",
+            desc: "Video splitting, AI SEO generation, Cloudinary storage, and multi-channel Google OAuth publishing.",
         },
         {
             num: "02",
-            icon: Globe,
-            name: "Web Engine",
-            badge: "Diagnostics",
+            icon: Briefcase,
+            name: "B2E Suite",
+            badge: "5 Engines",
             color: "text-cyan-600 bg-cyan-50 border-cyan-200",
-            desc: "Automated website analysis evaluating performance, cross-device responsiveness, and UX.",
+            desc: "Web Engine, Growth Engine, Audit Lab (50-param code scoring), Sales CRM, and Support AI widget.",
         },
         {
             num: "03",
-            icon: TrendingUp,
-            name: "Growth Engine",
-            badge: "AI Marketing",
+            icon: GraduationCap,
+            name: "Exam Prep Engine",
+            badge: "AI Mentor",
             color: "text-purple-600 bg-purple-50 border-purple-200",
-            desc: "AI-powered workflows for campaign creation, persuasive content, and acquisition strategies.",
+            desc: "Timed assessments, PYQs, automated scoring, progress analytics, and Google Gemini AI mentoring.",
         },
     ];
 
@@ -99,7 +138,7 @@ function FeaturedProject({ project }: { project: Project }) {
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-4 sm:gap-6 items-center">
                 {/* LEFT: LIVE PREVIEW IN DESKTOP FORMAT (NO ABOVE BAR) */}
                 <div className="flex flex-col justify-center">
-                    <ProjectVisual project={project} preview={preview} />
+                    <ProjectVisual project={project} />
                 </div>
 
                 {/* RIGHT: COMPACT DETAILS & 3 WORKSPACES */}
@@ -107,7 +146,7 @@ function FeaturedProject({ project }: { project: Project }) {
                     {/* Header line */}
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">
-                            11/2026 – Present
+                            {project.date}
                         </span>
                         <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-700">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> Active Platform
@@ -121,11 +160,11 @@ function FeaturedProject({ project }: { project: Project }) {
                         {project.description}
                     </p>
 
-                    {/* 3 INTEGRATED WORKSPACES - COMPACT LIST */}
+                    {/* CORE WORKSPACES - COMPACT LIST */}
                     <div className="mt-3 space-y-1.5">
                         <div className="flex items-center justify-between">
                             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                                3 Integrated AI Workspaces
+                                Core Workspaces & Engines
                             </span>
                         </div>
                         {workspaces.map((ws) => (
@@ -182,7 +221,7 @@ function FeaturedProject({ project }: { project: Project }) {
     );
 }
 
-function ProjectVisual({ project, preview }: { project: Project; preview?: string }) {
+function ProjectVisual({ project }: { project: Project }) {
     const [iframeLoaded, setIframeLoaded] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
     const [scale, setScale] = useState(0.4);
@@ -207,27 +246,19 @@ function ProjectVisual({ project, preview }: { project: Project; preview?: strin
                 ref={containerRef}
                 className="group/browser relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md"
             >
-                {/* Fallback & instant desktop screenshot */}
-                {preview && (
-                    <img
-                        src={preview}
-                        alt="SK Control live platform preview"
-                        className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${
-                            iframeLoaded ? "opacity-0 pointer-events-none" : "opacity-100"
-                        }`}
-                    />
+                {!iframeLoaded && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-slate-950 text-xs font-medium text-slate-400">
+                        Loading live preview...
+                    </div>
                 )}
 
                 {/* Live Desktop iframe */}
                 {project.live && (
                     <iframe
                         src={project.live}
-                        title="SK Control Live Desktop Preview"
-                        loading="lazy"
+                        title="SK Workspace Live Desktop Preview"
                         onLoad={() => setIframeLoaded(true)}
-                        className={`absolute top-0 left-0 border-0 transition-opacity duration-700 ${
-                            iframeLoaded ? "opacity-100" : "opacity-0 pointer-events-none"
-                        }`}
+                        className="absolute top-0 left-0 border-0"
                         style={{
                             width: "1280px",
                             height: "800px",

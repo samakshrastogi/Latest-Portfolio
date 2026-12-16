@@ -10,6 +10,7 @@ import {
     SiPython,
     SiTypescript,
     SiRedis,
+    SiNextdotjs,
 } from "react-icons/si";
 import { FaBrain, FaCodeBranch, FaDatabase, FaServer, FaChartLine } from "react-icons/fa";
 import { TbBrain } from "react-icons/tb";
@@ -19,11 +20,12 @@ const techStack = [
     { name: "Django / DRF", icon: <SiDjango /> },
     { name: "Node.js", icon: <SiNodedotjs /> },
     { name: "TypeScript", icon: <SiTypescript /> },
+    { name: "Next.js 16", icon: <SiNextdotjs /> },
     { name: "React", icon: <SiReact /> },
     { name: "SQL", icon: <FaDatabase /> },
     { name: "MongoDB", icon: <SiMongodb /> },
     { name: "Redis", icon: <SiRedis /> },
-    { name: "Workflow Automation", icon: <FaBrain /> },
+    { name: "Google Gemini", icon: <FaBrain /> },
     { name: "REST APIs", icon: <FaCodeBranch /> },
 ];
 
@@ -98,7 +100,7 @@ export default function HeroSection() {
                     <div className="mt-6 flex items-start gap-3 text-sm text-emerald-700 sm:items-center sm:text-base">
                         <span className="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse sm:mt-0"></span>
                         <span>
-                            Currently building: SK Control (AI Agent Orchestration & Automation Platform)
+                            Currently building: SK Workspace (AI-Powered Full-Stack SaaS Platform)
                         </span>
                     </div>
 

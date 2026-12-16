@@ -4,12 +4,12 @@ import SectionWrapper from "../components/SectionWrapper";
 const strengths = [
     "Enterprise backend services & REST APIs with Django & Node.js",
     "Secure authentication, RBAC & Google OAuth integrations",
-    "Workflow automation & background job processing",
-    "AI-powered workspaces, video processing & diagnostics",
+    "Next.js 16, React 19 & MongoDB full-stack SaaS architecture",
+    "AI-powered workspaces, video automation & exam prep",
 ];
 
 const highlights = [
-    { value: "3", label: "AI Workspaces", icon: Layers3 },
+    { value: "7+", label: "AI Modules & Engines", icon: Layers3 },
     { value: "11 Mos", label: "Nokia Experience", icon: BriefcaseBusiness },
     { value: "100+", label: "Backend endpoints", icon: Award },
 ];
@@ -50,7 +50,7 @@ export default function ResumeSection() {
                         A concise resume built around measurable engineering work
                     </h2>
                     <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-                        The resume summarizes 11 months of production engineering at Nokia, the SK Control AI orchestration platform, core technical strengths, and backend systems without inflated claims or unnecessary visual noise.
+                        The resume summarizes 11 months of production engineering at Nokia, the SK Workspace SaaS platform (Shorts Studio, B2E Suite, Exam Prep Engine), and core backend systems without inflated claims or unnecessary visual noise.
                     </p>
                     <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                         {strengths.map((strength) => (
