@@ -224,38 +224,34 @@ function FeaturedProject({ project }: { project: Project }) {
 function ProjectVisual({ project }: { project: Project }) {
     const [iframeLoaded, setIframeLoaded] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
-    const [containerWidth, setContainerWidth] = useState(0);
+    const [scale, setScale] = useState(0.45);
 
     useEffect(() => {
         const el = containerRef.current;
         if (!el) return;
 
-        const updateWidth = () => {
-            if (el.clientWidth > 0) {
-                setContainerWidth(el.clientWidth);
+        const updateScale = () => {
+            const width = el.clientWidth;
+            if (width > 0) {
+                setScale(width / 1280);
             }
         };
 
-        updateWidth();
-        const observer = new ResizeObserver(updateWidth);
+        updateScale();
+        const observer = new ResizeObserver(updateScale);
         observer.observe(el);
-        window.addEventListener("resize", updateWidth);
+        window.addEventListener("resize", updateScale);
         return () => {
             observer.disconnect();
-            window.removeEventListener("resize", updateWidth);
+            window.removeEventListener("resize", updateScale);
         };
     }, []);
-
-    const isMobilePreview = containerWidth > 0 && containerWidth < 520;
-    const scale = containerWidth > 0 ? containerWidth / 1280 : 0.4;
 
     return (
         <div className="p-0.5 sm:p-3">
             <div
                 ref={containerRef}
-                className={`group/browser relative w-full overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md ${
-                    isMobilePreview ? "h-[360px]" : "aspect-[16/10]"
-                }`}
+                className="group/browser relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md"
             >
                 {!iframeLoaded && (
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-950 text-xs font-medium text-slate-400">
@@ -263,28 +259,33 @@ function ProjectVisual({ project }: { project: Project }) {
                     </div>
                 )}
 
-                {/* Live Preview iframe: native responsive on mobile, scaled 1280x800 desktop on larger screens */}
+                {/* Small-screen landscape live preview (100% native fit, no transform) */}
                 {project.live && (
                     <iframe
+                        key="mobile-preview"
                         src={project.live}
                         title="SK Workspace Live Preview"
                         onLoad={() => setIframeLoaded(true)}
-                        className="absolute top-0 left-0 border-0"
-                        style={
-                            isMobilePreview
-                                ? {
-                                      width: "100%",
-                                      height: "100%",
-                                  }
-                                : {
-                                      width: "1280px",
-                                      minWidth: "1280px",
-                                      maxWidth: "none",
-                                      height: "800px",
-                                      transform: `scale(${scale})`,
-                                      transformOrigin: "top left",
-                                  }
-                        }
+                        className="block h-full w-full border-0 md:hidden"
+                    />
+                )}
+
+                {/* Desktop scaled 1280x800 live preview */}
+                {project.live && (
+                    <iframe
+                        key="desktop-preview"
+                        src={project.live}
+                        title="SK Workspace Live Desktop Preview"
+                        onLoad={() => setIframeLoaded(true)}
+                        className="hidden md:block absolute top-0 left-0 border-0"
+                        style={{
+                            width: "1280px",
+                            minWidth: "1280px",
+                            maxWidth: "none",
+                            height: "800px",
+                            transform: `scale(${scale})`,
+                            transformOrigin: "top left",
+                        }}
                     />
                 )}
             </div>
