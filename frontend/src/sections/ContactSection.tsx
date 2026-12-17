@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FiMail, FiPhone, FiCopy } from "react-icons/fi";
+import { FiMail, FiCopy } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useState, useRef } from "react";
 import SectionWrapper from "../components/SectionWrapper";
@@ -130,7 +130,7 @@ export default function ContactSection() {
                     </div>
 
                     {/* BUTTON GRID */}
-                    <div className="relative mt-3 grid grid-cols-4 gap-2">
+                    <div className="relative mt-3 grid grid-cols-3 gap-2">
 
                         <a
                             href={`mailto:${email}`}
@@ -139,15 +139,6 @@ export default function ContactSection() {
                             bg-white/80 border border-slate-900/10 hover:bg-slate-100 transition"
                         >
                             <FiMail className="text-indigo-600" />
-                        </a>
-
-                        <a
-                            href="tel:+918299305586"
-                            aria-label="Call"
-                            className="flex items-center justify-center rounded-xl px-3 py-2 text-sm 
-                            bg-white/80 border border-slate-900/10 hover:bg-slate-100 transition"
-                        >
-                            <FiPhone className="text-indigo-600" />
                         </a>
 
                         <a

@@ -68,7 +68,7 @@ contact_html = (
     '<font color="#4F46E5">LinkedIn</font> &nbsp;|&nbsp; '
     '<font color="#4F46E5">Portfolio</font> &nbsp;|&nbsp; '
     '<font color="#4F46E5">GitHub</font> &nbsp;|&nbsp; '
-    'samakshrastogi885@gmail.com &nbsp;|&nbsp; +918299305586 &nbsp;|&nbsp; Gurugram'
+    'samakshrastogi885@gmail.com &nbsp;|&nbsp; Gurugram'
 )
 story.append(Paragraph(contact_html, styles["ContactLine"]))
 story.append(Spacer(1, 3.5 * mm))
