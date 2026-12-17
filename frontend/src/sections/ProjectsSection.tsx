@@ -224,7 +224,7 @@ function FeaturedProject({ project }: { project: Project }) {
 function ProjectVisual({ project }: { project: Project }) {
     const [iframeLoaded, setIframeLoaded] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
-    const [scale, setScale] = useState(0.45);
+    const [scale, setScale] = useState(0);
 
     useEffect(() => {
         const el = containerRef.current;
@@ -259,25 +259,13 @@ function ProjectVisual({ project }: { project: Project }) {
                     </div>
                 )}
 
-                {/* Small-screen landscape live preview (100% native fit, no transform) */}
-                {project.live && (
+                {/* Zoomed-out 1280x800 desktop live preview across all screen sizes */}
+                {project.live && scale > 0 && (
                     <iframe
-                        key="mobile-preview"
-                        src={project.live}
-                        title="SK Workspace Live Preview"
-                        onLoad={() => setIframeLoaded(true)}
-                        className="block h-full w-full border-0 md:hidden"
-                    />
-                )}
-
-                {/* Desktop scaled 1280x800 live preview */}
-                {project.live && (
-                    <iframe
-                        key="desktop-preview"
                         src={project.live}
                         title="SK Workspace Live Desktop Preview"
                         onLoad={() => setIframeLoaded(true)}
-                        className="hidden md:block absolute top-0 left-0 border-0"
+                        className="absolute top-0 left-0 border-0"
                         style={{
                             width: "1280px",
                             minWidth: "1280px",
