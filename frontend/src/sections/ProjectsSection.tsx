@@ -137,12 +137,12 @@ function FeaturedProject({ project }: { project: Project }) {
         >
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-4 sm:gap-6 items-center">
                 {/* LEFT: LIVE PREVIEW IN DESKTOP FORMAT (NO ABOVE BAR) */}
-                <div className="flex flex-col justify-center">
+                <div className="flex min-w-0 flex-col justify-center">
                     <ProjectVisual project={project} />
                 </div>
 
                 {/* RIGHT: COMPACT DETAILS & 3 WORKSPACES */}
-                <div className="flex flex-col justify-center">
+                <div className="flex min-w-0 flex-col justify-center">
                     {/* Header line */}
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">
@@ -224,24 +224,31 @@ function FeaturedProject({ project }: { project: Project }) {
 function ProjectVisual({ project }: { project: Project }) {
     const [iframeLoaded, setIframeLoaded] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
-    const [scale, setScale] = useState(0.4);
+    const [scale, setScale] = useState(0.25);
 
     useEffect(() => {
+        const el = containerRef.current;
+        if (!el) return;
+
         const updateScale = () => {
-            if (containerRef.current) {
-                const width = containerRef.current.clientWidth;
-                if (width > 0) {
-                    setScale(width / 1280);
-                }
+            const width = el.clientWidth;
+            if (width > 0) {
+                setScale(width / 1280);
             }
         };
+
         updateScale();
+        const observer = new ResizeObserver(updateScale);
+        observer.observe(el);
         window.addEventListener("resize", updateScale);
-        return () => window.removeEventListener("resize", updateScale);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("resize", updateScale);
+        };
     }, []);
 
     return (
-        <div className="p-2 sm:p-3">
+        <div className="p-0.5 sm:p-3">
             <div
                 ref={containerRef}
                 className="group/browser relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md"
@@ -261,6 +268,8 @@ function ProjectVisual({ project }: { project: Project }) {
                         className="absolute top-0 left-0 border-0"
                         style={{
                             width: "1280px",
+                            minWidth: "1280px",
+                            maxWidth: "none",
                             height: "800px",
                             transform: `scale(${scale})`,
                             transformOrigin: "top left",

@@ -41,12 +41,12 @@ export default function HeroSection() {
     return (
         <section
             id="hero"
-            className="relative flex min-h-screen w-full items-center overflow-hidden px-5 pt-24 sm:px-6 md:px-8 md:pt-28"
+            className="relative flex min-h-screen w-full items-center overflow-x-hidden px-3.5 pb-10 pt-22 sm:px-6 md:px-8 md:pt-28"
         >
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10 blur-3xl" />
 
-            <div className="relative z-20 mx-auto grid w-full items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)] lg:gap-16">
-                <div data-gsap-hero className="order-2 max-w-3xl text-left lg:order-1">
+            <div className="relative z-20 mx-auto grid w-full min-w-0 items-center gap-8 sm:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)] lg:gap-16">
+                <div data-gsap-hero className="order-2 min-w-0 w-full max-w-3xl text-left lg:order-1">
                     <motion.h1
                         initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -81,13 +81,13 @@ export default function HeroSection() {
                         Software Engineer with enterprise backend experience at Nokia, delivering scalable REST APIs, secure authentication, automated workflows, and AI-driven platforms.
                     </p>
 
-                    <div className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+                    <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
                         {techStack.map((tech) => (
                             <div
                                 key={tech.name}
-                                className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-900/10 bg-white/85 px-3 py-2 text-sm text-slate-700 transition hover:scale-[1.03] hover:border-indigo-400/40 hover:bg-indigo-500/10 sm:justify-start sm:rounded-full sm:px-4"
+                                className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl border border-slate-900/10 bg-white/85 px-2.5 py-2 text-xs text-slate-700 transition hover:scale-[1.03] hover:border-indigo-400/40 hover:bg-indigo-500/10 sm:justify-start sm:gap-2 sm:rounded-full sm:px-4 sm:text-sm"
                             >
-                                <span className="text-base text-indigo-600">
+                                <span className="shrink-0 text-sm text-indigo-600 sm:text-base">
                                     {tech.icon}
                                 </span>
                                 <span className="truncate">
@@ -97,18 +97,18 @@ export default function HeroSection() {
                         ))}
                     </div>
 
-                    <div className="mt-6 flex items-start gap-3 text-sm text-emerald-700 sm:items-center sm:text-base">
-                        <span className="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse sm:mt-0"></span>
-                        <span>
+                    <div className="mt-5 flex items-start gap-2.5 text-xs text-emerald-700 sm:mt-6 sm:items-center sm:gap-3 sm:text-base">
+                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400 animate-pulse sm:mt-0"></span>
+                        <span className="min-w-0 leading-relaxed">
                             Currently building: SK Workspace (AI-Powered Full-Stack SaaS Platform)
                         </span>
                     </div>
 
-                    <div className="mt-10 flex flex-row items-center gap-3 sm:gap-4">
-                        <MagneticButton className="min-w-0 flex-[1.25] sm:flex-none">
+                    <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-10 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
+                        <MagneticButton className="col-span-2 min-w-0 sm:col-span-1 sm:flex-none">
                             <button
                                 onClick={scrollToProjects}
-                                className="w-full whitespace-nowrap rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-3 py-3 text-sm font-medium text-white shadow-lg shadow-indigo-500/30 transition hover:scale-[1.03] min-[380px]:px-4 sm:rounded-2xl sm:px-8 sm:py-4 sm:text-lg"
+                                className="w-full whitespace-nowrap rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-4 py-3 text-sm font-medium text-white shadow-lg shadow-indigo-500/30 transition hover:scale-[1.03] sm:rounded-2xl sm:px-8 sm:py-4 sm:text-lg"
                             >
                                 Explore My Work
                             </button>
@@ -117,43 +117,43 @@ export default function HeroSection() {
                         <a
                             href="/Samaksh_Rastogi_Resume.pdf"
                             download="Samaksh_Rastogi_Resume.pdf"
-                            className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-900/10 bg-white px-3 py-3 text-center text-sm font-bold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 min-[380px]:px-4 sm:flex-none sm:rounded-2xl sm:px-6 sm:py-4 sm:text-base"
+                            className="inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-900/10 bg-white px-3 py-3 text-center text-sm font-bold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 sm:flex-none sm:rounded-2xl sm:px-6 sm:py-4 sm:text-base"
                         >
                             <Download size={17} /> Resume
                         </a>
                         <a
                             href="#contact"
-                            className="min-w-0 flex-1 whitespace-nowrap rounded-xl border border-slate-900/10 bg-white/75 px-3 py-3 text-center text-sm font-medium text-slate-950 transition hover:bg-indigo-50 min-[380px]:px-4 sm:flex-none sm:rounded-2xl sm:px-8 sm:py-4 sm:text-lg"
+                            className="inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-xl border border-slate-900/10 bg-white/75 px-3 py-3 text-center text-sm font-medium text-slate-950 transition hover:bg-indigo-50 sm:flex-none sm:rounded-2xl sm:px-8 sm:py-4 sm:text-lg"
                         >
                             Get In Touch
                         </a>
                     </div>
 
-                    <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                        <div className="flex items-center gap-3 rounded-2xl border border-slate-900/10 bg-white/80 px-4 py-3">
-                            <TbBrain className="text-sm text-violet-600" />
-                            <span className="whitespace-nowrap text-sm text-slate-600">
+                    <div className="mt-8 grid gap-2.5 sm:mt-12 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+                        <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-900/10 bg-white/80 px-3.5 py-2.5 sm:px-4 sm:py-3">
+                            <TbBrain className="shrink-0 text-sm text-violet-600" />
+                            <span className="truncate text-xs text-slate-600 sm:text-sm">
                                 11 Mos Nokia Experience
                             </span>
                         </div>
 
-                        <div className="flex items-center gap-3 rounded-2xl border border-slate-900/10 bg-white/80 px-4 py-3">
-                            <FaServer className="text-sm text-indigo-600" />
-                            <span className="whitespace-nowrap text-sm text-slate-600">
+                        <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-900/10 bg-white/80 px-3.5 py-2.5 sm:px-4 sm:py-3">
+                            <FaServer className="shrink-0 text-sm text-indigo-600" />
+                            <span className="truncate text-xs text-slate-600 sm:text-sm">
                                 100+ Backend Endpoints
                             </span>
                         </div>
 
-                        <div className="flex items-center gap-3 rounded-2xl border border-slate-900/10 bg-white/80 px-4 py-3">
-                            <FaChartLine className="text-sm text-emerald-600" />
-                            <span className="whitespace-nowrap text-sm text-slate-600">
+                        <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-900/10 bg-white/80 px-3.5 py-2.5 sm:px-4 sm:py-3">
+                            <FaChartLine className="shrink-0 text-sm text-emerald-600" />
+                            <span className="truncate text-xs text-slate-600 sm:text-sm">
                                 AI Workspaces & Automation
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+                <div className="order-1 flex min-w-0 justify-center lg:order-2 lg:justify-end">
                     <ProfileImage />
                 </div>
             </div>
