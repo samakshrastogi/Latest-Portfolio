@@ -224,34 +224,38 @@ function FeaturedProject({ project }: { project: Project }) {
 function ProjectVisual({ project }: { project: Project }) {
     const [iframeLoaded, setIframeLoaded] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
-    const [scale, setScale] = useState(0.25);
+    const [containerWidth, setContainerWidth] = useState(0);
 
     useEffect(() => {
         const el = containerRef.current;
         if (!el) return;
 
-        const updateScale = () => {
-            const width = el.clientWidth;
-            if (width > 0) {
-                setScale(width / 1280);
+        const updateWidth = () => {
+            if (el.clientWidth > 0) {
+                setContainerWidth(el.clientWidth);
             }
         };
 
-        updateScale();
-        const observer = new ResizeObserver(updateScale);
+        updateWidth();
+        const observer = new ResizeObserver(updateWidth);
         observer.observe(el);
-        window.addEventListener("resize", updateScale);
+        window.addEventListener("resize", updateWidth);
         return () => {
             observer.disconnect();
-            window.removeEventListener("resize", updateScale);
+            window.removeEventListener("resize", updateWidth);
         };
     }, []);
+
+    const isMobilePreview = containerWidth > 0 && containerWidth < 520;
+    const scale = containerWidth > 0 ? containerWidth / 1280 : 0.4;
 
     return (
         <div className="p-0.5 sm:p-3">
             <div
                 ref={containerRef}
-                className="group/browser relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md"
+                className={`group/browser relative w-full overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md ${
+                    isMobilePreview ? "h-[360px]" : "aspect-[16/10]"
+                }`}
             >
                 {!iframeLoaded && (
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-950 text-xs font-medium text-slate-400">
@@ -259,21 +263,28 @@ function ProjectVisual({ project }: { project: Project }) {
                     </div>
                 )}
 
-                {/* Live Desktop iframe */}
+                {/* Live Preview iframe: native responsive on mobile, scaled 1280x800 desktop on larger screens */}
                 {project.live && (
                     <iframe
                         src={project.live}
-                        title="SK Workspace Live Desktop Preview"
+                        title="SK Workspace Live Preview"
                         onLoad={() => setIframeLoaded(true)}
                         className="absolute top-0 left-0 border-0"
-                        style={{
-                            width: "1280px",
-                            minWidth: "1280px",
-                            maxWidth: "none",
-                            height: "800px",
-                            transform: `scale(${scale})`,
-                            transformOrigin: "top left",
-                        }}
+                        style={
+                            isMobilePreview
+                                ? {
+                                      width: "100%",
+                                      height: "100%",
+                                  }
+                                : {
+                                      width: "1280px",
+                                      minWidth: "1280px",
+                                      maxWidth: "none",
+                                      height: "800px",
+                                      transform: `scale(${scale})`,
+                                      transformOrigin: "top left",
+                                  }
+                        }
                     />
                 )}
             </div>
