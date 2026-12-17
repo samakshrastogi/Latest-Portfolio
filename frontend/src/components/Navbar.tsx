@@ -1,6 +1,6 @@
 ﻿import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Mail, Menu, X } from "lucide-react";
+import { ArrowUp, Download, Mail, Menu, X } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import logo from "../assets/logo.png";
 
@@ -127,6 +127,18 @@ export default function Navbar() {
             </AnimatePresence>
 
             <aside className="fixed bottom-5 right-4 z-40 hidden flex-col gap-2 sm:flex" aria-label="Quick profile links">
+                {scrolled && (
+                    <motion.button
+                        type="button"
+                        onClick={() => scrollTo("hero")}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        aria-label="Back to top"
+                        className="group flex h-12 w-12 items-center justify-center rounded-2xl border border-indigo-200 bg-indigo-600 text-white shadow-[0_18px_45px_rgba(79,70,229,0.28)] transition hover:-translate-y-0.5 hover:bg-slate-950"
+                    >
+                        <ArrowUp size={18} />
+                    </motion.button>
+                )}
                 {profileActions.map((action, index) => (
                     <motion.a key={action.label} href={action.href} target={action.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 + index * 0.08 }} className="group flex h-12 w-12 items-center justify-end overflow-hidden rounded-2xl border border-slate-900/10 bg-white/90 px-3 text-slate-700 shadow-[0_18px_45px_rgba(15,23,42,0.14)] backdrop-blur-xl transition-all hover:w-32 hover:gap-2 hover:bg-slate-950 hover:text-white" aria-label={action.label}>
                         <span className="hidden whitespace-nowrap text-xs font-bold group-hover:inline">{action.label}</span>

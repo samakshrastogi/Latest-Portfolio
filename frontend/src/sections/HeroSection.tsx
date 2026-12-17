@@ -172,8 +172,8 @@ function ProfileImage() {
         >
             <div className="absolute inset-4 rounded-[3rem] border border-indigo-200 bg-white/70 shadow-[0_28px_90px_rgba(79,70,229,0.16)] backdrop-blur-xl rotate-6" />
             <div className="absolute inset-8 rounded-[2.5rem] bg-gradient-to-br from-cyan-200/70 via-indigo-200/70 to-violet-200/70 -rotate-6" />
-            <div className="absolute left-1 top-14 h-14 w-14 rounded-2xl border border-white bg-white/90 shadow-xl" />
-            <div className="absolute bottom-10 right-0 h-20 w-20 rounded-[1.5rem] border border-white bg-slate-950 shadow-xl" />
+            <div className="hidden sm:block absolute left-1 top-14 h-14 w-14 rounded-2xl border border-white bg-white/90 shadow-xl" />
+            <div className="hidden sm:block absolute bottom-10 right-0 h-20 w-20 rounded-[1.5rem] border border-white bg-slate-950 shadow-xl" />
             <div className="relative z-10 h-[68%] w-[68%] min-h-[210px] min-w-[210px] rounded-[2.5rem] border border-white bg-white p-2 shadow-[0_24px_70px_rgba(15,23,42,0.2)] sm:min-h-[250px] sm:min-w-[250px]">
                 <img
                     src="images/profile.jpeg"

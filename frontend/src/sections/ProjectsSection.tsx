@@ -23,7 +23,7 @@ export default function ProjectsSection() {
                 <motion.h2
                     initial={{ opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    className="mt-1.5 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-xl font-black text-transparent sm:text-2xl md:text-3xl"
+                    className="mt-2 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-2xl font-black text-transparent sm:text-4xl md:text-5xl"
                 >
                     SK Workspace — AI-Powered Full-Stack SaaS Platform
                 </motion.h2>
@@ -82,15 +82,27 @@ export default function ProjectsSection() {
                                 )}
                             </div>
 
-                            <div className="mt-4 flex flex-wrap gap-1 border-t border-slate-900/10 pt-3">
-                                {project.tech.map((technology) => (
-                                    <span
-                                        key={technology}
-                                        className="rounded border border-slate-900/10 bg-white px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-600"
+                            <div className="mt-4 space-y-3 border-t border-slate-900/10 pt-3">
+                                <div className="flex flex-wrap gap-1">
+                                    {project.tech.map((technology) => (
+                                        <span
+                                            key={technology}
+                                            className="rounded border border-slate-900/10 bg-white px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-600"
+                                        >
+                                            {technology}
+                                        </span>
+                                    ))}
+                                </div>
+                                {project.live && (
+                                    <a
+                                        href={project.live}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/10 bg-slate-950 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-600"
                                     >
-                                        {technology}
-                                    </span>
-                                ))}
+                                        Open {project.title} <ArrowUpRight size={13} />
+                                    </a>
+                                )}
                             </div>
                         </motion.article>
                     ))}
@@ -249,33 +261,57 @@ function ProjectVisual({ project }: { project: Project }) {
 
     return (
         <div className="p-0.5 sm:p-3">
-            <div
-                ref={containerRef}
-                className="group/browser relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md"
-            >
-                {!iframeLoaded && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-slate-950 text-xs font-medium text-slate-400">
-                        Loading live preview...
+            <div className="overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md">
+                {/* Browser-style Live Preview Header */}
+                <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-slate-900/95 px-3 py-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+                        <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                        <span className="ml-2 truncate font-mono text-[10px] text-slate-400">
+                            sk-control.onrender.com
+                        </span>
                     </div>
-                )}
+                    {project.live && (
+                        <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-200 transition hover:bg-indigo-500 hover:text-white"
+                        >
+                            Open <ArrowUpRight size={11} />
+                        </a>
+                    )}
+                </div>
 
-                {/* Zoomed-out 1280x800 desktop live preview across all screen sizes */}
-                {project.live && scale > 0 && (
-                    <iframe
-                        src={project.live}
-                        title="SK Workspace Live Desktop Preview"
-                        onLoad={() => setIframeLoaded(true)}
-                        className="absolute top-0 left-0 border-0"
-                        style={{
-                            width: "1280px",
-                            minWidth: "1280px",
-                            maxWidth: "none",
-                            height: "800px",
-                            transform: `scale(${scale})`,
-                            transformOrigin: "top left",
-                        }}
-                    />
-                )}
+                <div
+                    ref={containerRef}
+                    className="group/browser relative aspect-[16/10] w-full overflow-hidden bg-slate-950"
+                >
+                    {!iframeLoaded && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-slate-950 text-xs font-medium text-slate-400">
+                            Loading live preview...
+                        </div>
+                    )}
+
+                    {/* Zoomed-out 1280x800 desktop live preview across all screen sizes */}
+                    {project.live && scale > 0 && (
+                        <iframe
+                            src={project.live}
+                            title="SK Workspace Live Desktop Preview"
+                            onLoad={() => setIframeLoaded(true)}
+                            className="absolute top-0 left-0 border-0"
+                            style={{
+                                width: "1280px",
+                                minWidth: "1280px",
+                                maxWidth: "none",
+                                height: "800px",
+                                transform: `scale(${scale})`,
+                                transformOrigin: "top left",
+                            }}
+                        />
+                    )}
+                </div>
             </div>
         </div>
     );

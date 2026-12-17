@@ -29,6 +29,10 @@ import {
     SiPytorch,
     SiVite,
     SiTailwindcss,
+    SiNextdotjs,
+    SiGit,
+    SiGithub,
+    SiPostman,
 } from "react-icons/si";
 
 import {
@@ -61,6 +65,9 @@ const categoryMeta: Record<string, { icon: ReactNode }> = {
     "engineering-automation": {
         icon: <FaBrain />,
     },
+    "development-tools": {
+        icon: <SiGit />,
+    },
     frontend: {
         icon: <SiReact />,
     },
@@ -91,12 +98,14 @@ const coreStack = [
     "Python",
     "Django",
     "Django REST Framework (DRF)",
+    "Next.js 16",
     "Node.js",
     "TypeScript",
     "React.js",
     "SQL",
     "MongoDB",
     "Redis",
+    "Google Gemini",
     "Workflow Automation",
 ];
 
@@ -110,6 +119,8 @@ const iconMap: Record<string, ReactNode> = {
     sql: <FaDatabase className="text-blue-400" />,
 
     // FRONTEND
+    "next.js16": <SiNextdotjs className="text-slate-950" />,
+    "nextjs": <SiNextdotjs className="text-slate-950" />,
     react: <SiReact className="text-cyan-600" />,
     "react.js": <SiReact className="text-cyan-600" />,
     vite: <SiVite className="text-purple-500" />,
@@ -152,6 +163,12 @@ const iconMap: Record<string, ReactNode> = {
     jwtauthentication: <FaLock className="text-amber-500" />,
     "role-basedaccesscontrol(rbac)": <FaLock className="text-indigo-600" />,
     googleoauth: <SiGoogle className="text-red-400" />,
+    googlegemini: <FaBrain className="text-indigo-600" />,
+
+    // DEVELOPMENT TOOLS
+    git: <SiGit className="text-orange-500" />,
+    github: <SiGithub className="text-slate-900" />,
+    postman: <SiPostman className="text-orange-500" />,
 
     // CLOUD
     aws: <FaAws className="text-orange-400" />,

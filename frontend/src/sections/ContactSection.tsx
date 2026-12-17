@@ -85,15 +85,15 @@ export default function ContactSection() {
                     </div>
 
                     {/* STATUS */}
-                    <div className="relative mt-3 grid grid-cols-[1.15fr_1fr] gap-2 text-xs min-[380px]:text-sm">
+                    <div className="relative mt-3 grid grid-cols-1 gap-2 text-xs min-[380px]:grid-cols-[1.15fr_1fr] min-[380px]:text-sm">
                         <div className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/10 px-2.5 py-2 text-emerald-700">
-                            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span className="whitespace-nowrap">
+                            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span className="truncate">
                                 Available for Roles
                             </span>
                         </div>
-                        <div className="rounded-xl border border-slate-900/10 bg-white/80 px-2.5 py-2 text-slate-600">
-                            <span className="whitespace-nowrap">
+                        <div className="flex items-center justify-center rounded-xl border border-slate-900/10 bg-white/80 px-2.5 py-2 text-slate-600">
+                            <span className="truncate">
                                 Timely Response
                             </span>
                         </div>
