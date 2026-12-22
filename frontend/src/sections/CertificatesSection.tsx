@@ -9,6 +9,7 @@ type FilterOption = "All" | CertificateCategory;
 
 const filters: FilterOption[] = [
     "All",
+    "Cloud, AI & Industry",
     "Technical & Training",
     "Competitions",
     "Leadership & Events",
@@ -153,12 +154,21 @@ export default function CertificatesSection() {
                         {/* Framed Certificate Preview */}
                         <div className="relative bg-gradient-to-br from-slate-100 via-slate-50 to-indigo-50/40 p-2.5 pb-0">
                             <div className="relative aspect-[16/11] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-900/10 bg-white shadow-inner">
-                                <img
-                                    src={cert.image}
-                                    alt={cert.title}
-                                    loading="lazy"
-                                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                                />
+                                {cert.image.toLowerCase().endsWith(".pdf") ? (
+                                    <iframe
+                                        src={`${cert.image}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                                        title={cert.title}
+                                        loading="lazy"
+                                        className="pointer-events-none h-full w-full border-0 bg-white"
+                                    />
+                                ) : (
+                                    <img
+                                        src={cert.image}
+                                        alt={cert.title}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                                    />
+                                )}
                                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                                 {cert.badge && (
                                     <span className="absolute left-2.5 top-2.5 rounded-full border border-white/30 bg-slate-950/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
@@ -251,11 +261,19 @@ export default function CertificatesSection() {
                                     </div>
 
                                     <div className="relative flex min-h-0 flex-1 items-center justify-center bg-slate-900 p-3 sm:p-5">
-                                        <img
-                                            src={selectedCert.image}
-                                            alt={selectedCert.title}
-                                            className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
-                                        />
+                                        {selectedCert.image.toLowerCase().endsWith(".pdf") ? (
+                                            <iframe
+                                                src={selectedCert.image}
+                                                title={selectedCert.title}
+                                                className="h-[68vh] w-full rounded-lg border-0 bg-white shadow-2xl"
+                                            />
+                                        ) : (
+                                            <img
+                                                src={selectedCert.image}
+                                                alt={selectedCert.title}
+                                                className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+                                            />
+                                        )}
 
                                         {filteredCertificates.length > 1 && (
                                             <>
