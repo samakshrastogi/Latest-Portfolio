@@ -176,7 +176,7 @@ function ProfileImage() {
             <div className="hidden sm:block absolute bottom-10 right-0 h-20 w-20 rounded-[1.5rem] border border-white bg-slate-950 shadow-xl" />
             <div className="relative z-10 h-[68%] w-[68%] min-h-[210px] min-w-[210px] rounded-[2.5rem] border border-white bg-white p-2 shadow-[0_24px_70px_rgba(15,23,42,0.2)] sm:min-h-[250px] sm:min-w-[250px]">
                 <img
-                    src="images/profile.jpeg"
+                    src="images/profile.png"
                     alt="Samaksh Rastogi"
                     className="h-full w-full rounded-[2rem] object-cover"
                 />

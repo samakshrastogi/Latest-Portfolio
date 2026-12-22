@@ -58,7 +58,7 @@ flowchart TD
     M --> S["Systems metrics and architecture flow"]
     N --> T["Email and contact actions"]
 
-    U["public/images/profile.jpeg"] --> I
+    U["public/images/profile.png"] --> I
     V["React Icons and motion libraries"] --> H
 ```
 
@@ -177,7 +177,7 @@ npm run preview
 frontend/
   public/
     images/
-      profile.jpeg
+      profile.png
   src/
     components/
       CursorGlow.tsx
