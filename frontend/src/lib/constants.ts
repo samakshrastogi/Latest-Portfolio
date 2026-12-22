@@ -222,6 +222,7 @@ export type Certificate = {
     description: string;
     image: string;
     badge?: string;
+    orientation?: "landscape" | "portrait";
 };
 
 export const certificates: Certificate[] = [
@@ -234,7 +235,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "Nokia",
         description: "Completed Nokia People Office certification on Network Functions Virtualization (NFV) and Telco Cloud.",
-        image: "/images/certificates/nokia-nfv-telco-cloud.pdf",
+        image: "/images/certificates/nokia-nfv-telco-cloud.png",
+        orientation: "landscape",
     },
     {
         id: "nokia-virtualization",
@@ -245,7 +247,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "Nokia",
         description: "Completed Nokia certification covering virtualization infrastructure and telecom cloud concepts.",
-        image: "/images/certificates/nokia-virtualization.pdf",
+        image: "/images/certificates/nokia-virtualization.png",
+        orientation: "landscape",
     },
     {
         id: "nokia-intro-ai",
@@ -256,7 +259,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "Nokia",
         description: "Completed Nokia People Office certification on Artificial Intelligence fundamentals.",
-        image: "/images/certificates/nokia-intro-ai.pdf",
+        image: "/images/certificates/nokia-intro-ai.png",
+        orientation: "landscape",
     },
     {
         id: "nokia-cloud-computing",
@@ -267,7 +271,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "Nokia",
         description: "Completed Nokia certification covering cloud computing architecture and services.",
-        image: "/images/certificates/nokia-cloud-computing.pdf",
+        image: "/images/certificates/nokia-cloud-computing.png",
+        orientation: "landscape",
     },
     {
         id: "nptel-machine-learning",
@@ -278,7 +283,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "NPTEL",
         description: "Completed 8-week NPTEL Online Certification in Machine Learning from IIT Madras.",
-        image: "/images/certificates/nptel-machine-learning.pdf",
+        image: "/images/certificates/nptel-machine-learning.png",
+        orientation: "landscape",
     },
     {
         id: "aws-academy-cloud-foundations",
@@ -289,7 +295,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "AWS",
         description: "Completed 20-hour AWS Academy Cloud Foundations training with verified Credly digital badge.",
-        image: "/images/certificates/aws-academy-cloud-foundations.pdf",
+        image: "/images/certificates/aws-academy-cloud-foundations.png",
+        orientation: "landscape",
     },
     {
         id: "cisco-cybersecurity-essentials",
@@ -300,7 +307,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "Cisco",
         description: "Completed Cisco Networking Academy Cybersecurity Essentials covering security principles, threat defense, and compliance.",
-        image: "/images/certificates/cisco-cybersecurity-essentials.pdf",
+        image: "/images/certificates/cisco-cybersecurity-essentials.png",
+        orientation: "landscape",
     },
     {
         id: "infosys-html",
@@ -311,7 +319,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "Infosys",
         description: "Course completion certificate in Web Fundamentals with HTML from Infosys Springboard.",
-        image: "/images/certificates/infosys-html.pdf",
+        image: "/images/certificates/infosys-html.png",
+        orientation: "landscape",
     },
     {
         id: "infosys-css",
@@ -322,7 +331,8 @@ export const certificates: Certificate[] = [
         category: "Cloud, AI & Industry",
         badge: "Infosys",
         description: "Course completion certificate in CSS web styling from Infosys Springboard.",
-        image: "/images/certificates/infosys-css.pdf",
+        image: "/images/certificates/infosys-css.png",
+        orientation: "landscape",
     },
     {
         id: "gdsc-tensorflow-ml",
@@ -333,7 +343,8 @@ export const certificates: Certificate[] = [
         category: "Technical & Training",
         badge: "GDSC",
         description: "Participated in ML Study Jams with TensorFlow organized by Google Developer Student Clubs, CEC.",
-        image: "/images/certificates/gdsc-tensorflow-ml.pdf",
+        image: "/images/certificates/gdsc-tensorflow-ml.png",
+        orientation: "landscape",
     },
     {
         id: "gdsc-flutter-forward",
@@ -344,7 +355,8 @@ export const certificates: Certificate[] = [
         category: "Technical & Training",
         badge: "GDSC",
         description: "Participated in Flutter Forward Extended — Introduction to Flutter organized by GDSC CEC.",
-        image: "/images/certificates/gdsc-flutter-forward.pdf",
+        image: "/images/certificates/gdsc-flutter-forward.png",
+        orientation: "landscape",
     },
     {
         id: "internship-studio-cit-2024",
@@ -355,7 +367,8 @@ export const certificates: Certificate[] = [
         category: "Competitions",
         badge: "Assessment",
         description: "Participated in the Common Internship Test (Certificate No: CIT-P-365528).",
-        image: "/images/certificates/internship-studio-cit-2024.pdf",
+        image: "/images/certificates/internship-studio-cit-2024.png",
+        orientation: "landscape",
     },
     {
         id: "clap-to-code-2k24",
@@ -366,7 +379,8 @@ export const certificates: Certificate[] = [
         category: "Competitions",
         badge: "Coding",
         description: "Participated in the Clap to Code 2K24 Contest organized by Phoenix Club.",
-        image: "/images/certificates/clap-to-code-2k24.pdf",
+        image: "/images/certificates/clap-to-code-2k24.png",
+        orientation: "landscape",
     },
     {
         id: "sih-2023-indomitables",
@@ -377,7 +391,8 @@ export const certificates: Certificate[] = [
         category: "Competitions",
         badge: "SIH 2023",
         description: "Internal Hackathon participation certificate (Cert. No: CEC/SIH/2023/2659).",
-        image: "/images/certificates/sih-2023-indomitables.pdf",
+        image: "/images/certificates/sih-2023-indomitables.png",
+        orientation: "landscape",
     },
     {
         id: "sih-2023-kisaan-mitra",
@@ -388,7 +403,8 @@ export const certificates: Certificate[] = [
         category: "Competitions",
         badge: "SIH 2023",
         description: "Internal Hackathon participation certificate (Cert. No: CEC/SIH/2023/2994).",
-        image: "/images/certificates/sih-2023-kisaan-mitra.pdf",
+        image: "/images/certificates/sih-2023-kisaan-mitra.png",
+        orientation: "landscape",
     },
     {
         id: "sih-2023-tech-titans",
@@ -399,7 +415,8 @@ export const certificates: Certificate[] = [
         category: "Competitions",
         badge: "SIH 2023",
         description: "Internal Hackathon participation certificate (Cert. No: CEC/SIH/2023/2303).",
-        image: "/images/certificates/sih-2023-tech-titans.pdf",
+        image: "/images/certificates/sih-2023-tech-titans.png",
+        orientation: "landscape",
     },
     {
         id: "decode-o-bytes-2023",
@@ -410,7 +427,8 @@ export const certificates: Certificate[] = [
         category: "Competitions",
         badge: "Tech Event",
         description: "Participated in Decode-O-Bytes organized by Department of Information Technology & IIC.",
-        image: "/images/certificates/decode-o-bytes-2023.pdf",
+        image: "/images/certificates/decode-o-bytes-2023.png",
+        orientation: "landscape",
     },
     {
         id: "code-jam-2023",
@@ -422,6 +440,7 @@ export const certificates: Certificate[] = [
         badge: "Coding",
         description: "Participated in the Code-Jam coding event organized by The Excelsior Club.",
         image: "/images/certificates/code-jam-2023.jpg",
+        orientation: "landscape",
     },
     {
         id: "curiousjr-blockly-2022",
@@ -433,6 +452,7 @@ export const certificates: Certificate[] = [
         badge: "IIT BHU",
         description: "Participated in the Blockly coding competition in association with E-Cell IIT (BHU) (ID: 305346D2AA).",
         image: "/images/certificates/curiousjr-blockly-2022.jpg",
+        orientation: "portrait",
     },
     {
         id: "curiousjr-computer-basics-2022",
@@ -444,6 +464,7 @@ export const certificates: Certificate[] = [
         badge: "Course",
         description: "Completed the Computer Basics course from CuriousJr (ID: 299177DE00).",
         image: "/images/certificates/curiousjr-computer-basics-2022.jpg",
+        orientation: "portrait",
     },
     {
         id: "curiousjr-javascript-2022",
@@ -455,6 +476,7 @@ export const certificates: Certificate[] = [
         badge: "JavaScript",
         description: "Participated in the JavaScript coding competition in association with E-Cell IIT (BHU) (ID: 2679152D77).",
         image: "/images/certificates/curiousjr-javascript-2022.jpg",
+        orientation: "portrait",
     },
     {
         id: "curiousjr-block-coding-2022",
@@ -466,17 +488,7 @@ export const certificates: Certificate[] = [
         badge: "Course",
         description: "Completed the Block Coding course from CuriousJr (ID: 252366FE7B).",
         image: "/images/certificates/curiousjr-block-coding-2022.jpg",
-    },
-    {
-        id: "panch-pran-2024",
-        title: "Panch Pran Pledge — Sankalp Saksharta",
-        issuer: "Ministry of Law & Justice / MyGov",
-        date: "Jan 2024",
-        issuedAt: "2024-01-28",
-        category: "Leadership & Events",
-        badge: "Civic",
-        description: "Recited the Panch Pran Pledge under Sankalp Saksharta (Ref: 5695777532).",
-        image: "/images/certificates/panch-pran-2024.jpg",
+        orientation: "portrait",
     },
     {
         id: "tachathon-2k25",
@@ -488,6 +500,7 @@ export const certificates: Certificate[] = [
         badge: "Hackathon",
         description: "Certificate of Appreciation for contributing to the Inter-departmental Hackathon Event.",
         image: "/images/certificates/tachathon-2k25.jpeg",
+        orientation: "portrait",
     },
     {
         id: "career-sprint-2k24",
@@ -499,6 +512,7 @@ export const certificates: Certificate[] = [
         badge: "Appreciation",
         description: "Recognized for outstanding contribution in the Inter-Departmental Placement Challenge.",
         image: "/images/certificates/career-sprint-2k24.jpeg",
+        orientation: "portrait",
     },
     {
         id: "thinknext-mern-stack",
@@ -510,6 +524,7 @@ export const certificates: Certificate[] = [
         badge: "Grade A",
         description: "Completed 6-week Industrial Training Program in MERN Stack (Certificate ID: 116181).",
         image: "/images/certificates/thinknext-mern-stack.jpeg",
+        orientation: "landscape",
     },
     {
         id: "alfaaz-2k24",
@@ -521,6 +536,7 @@ export const certificates: Certificate[] = [
         badge: "Participation",
         description: "Certificate of Participation in ALFAAZ 2K24 organized by Flaming Desire Club.",
         image: "/images/certificates/alfaaz-2k24.jpeg",
+        orientation: "landscape",
     },
     {
         id: "gd-talkathon-2024",
@@ -532,6 +548,7 @@ export const certificates: Certificate[] = [
         badge: "Appreciation",
         description: "Certificate of Appreciation for contribution to the Inter-departmental Group Discussion Talkathon.",
         image: "/images/certificates/gd-talkathon-2024.jpeg",
+        orientation: "portrait",
     },
     {
         id: "literature-fest-coordination-2024",
@@ -543,6 +560,7 @@ export const certificates: Certificate[] = [
         badge: "Coordinator",
         description: "Certificate of Coordination for organizing and supporting the Literature Festival.",
         image: "/images/certificates/literature-fest-coordination-2024.jpeg",
+        orientation: "portrait",
     },
     {
         id: "literature-workshop-poet-writing-2024",
@@ -554,6 +572,7 @@ export const certificates: Certificate[] = [
         badge: "Workshop",
         description: "Certificate of Participation for attending the Poet Writing literature workshop.",
         image: "/images/certificates/literature-workshop-poet-writing-2024.jpeg",
+        orientation: "portrait",
     },
     {
         id: "parivartan-2k23",
@@ -565,6 +584,7 @@ export const certificates: Certificate[] = [
         badge: "Organizer",
         description: "Certificate of Appreciation for helping organize the National Techno Cultural Fest.",
         image: "/images/certificates/parivartan-2k23.jpeg",
+        orientation: "portrait",
     },
     {
         id: "gd-everest-2k23",
@@ -576,6 +596,7 @@ export const certificates: Certificate[] = [
         badge: "Appreciation",
         description: "Certificate of Appreciation for contribution in the Inter-departmental Group Discussion Competition.",
         image: "/images/certificates/gd-everest-2k23.jpeg",
+        orientation: "portrait",
     },
     {
         id: "national-science-day-2k23",
@@ -587,5 +608,6 @@ export const certificates: Certificate[] = [
         badge: "Project",
         description: "Participated in the Applied Sciences – BEE Project competition on National Science Day.",
         image: "/images/certificates/national-science-day-2k23.jpeg",
+        orientation: "portrait",
     },
 ];

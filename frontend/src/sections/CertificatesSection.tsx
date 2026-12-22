@@ -138,9 +138,11 @@ export default function CertificatesSection() {
                 </div>
             </div>
 
-            {/* Certificates Grid */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {visibleCertificates.map((cert, index) => (
+            {/* Certificates Masonry Grid (Portrait cards in portrait format, Landscape in landscape format) */}
+            <div className="columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
+                {visibleCertificates.map((cert, index) => {
+                    const isPortrait = cert.orientation === "portrait";
+                    return (
                     <motion.article
                         key={cert.id}
                         layout
@@ -149,27 +151,22 @@ export default function CertificatesSection() {
                         viewport={{ once: true, amount: 0.1 }}
                         whileHover={{ y: -4 }}
                         onClick={() => setSelectedIndex(index)}
-                        className="gsap-card group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-900/10 bg-white/90 shadow-sm transition-all duration-300 hover:border-indigo-300 hover:shadow-[0_18px_50px_rgba(79,70,229,0.12)]"
+                        className="gsap-card group break-inside-avoid flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-900/10 bg-white/90 shadow-sm transition-all duration-300 hover:border-indigo-300 hover:shadow-[0_18px_50px_rgba(79,70,229,0.12)]"
                     >
                         {/* Framed Certificate Preview */}
                         <div className="relative bg-gradient-to-br from-slate-100 via-slate-50 to-indigo-50/40 p-2.5 pb-0">
-                            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-900/10 bg-white shadow-inner">
-                                {cert.image.toLowerCase().endsWith(".pdf") ? (
-                                    <iframe
-                                        src={`${cert.image}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-                                        title={cert.title}
-                                        loading="lazy"
-                                        className="pointer-events-none h-full w-full border-0 bg-white"
-                                    />
-                                ) : (
-                                    <img
-                                        src={cert.image}
-                                        alt={cert.title}
-                                        loading="lazy"
-                                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                                    />
-                                )}
-                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                            <div
+                                className={`relative w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-900/10 bg-white shadow-inner ${
+                                    isPortrait ? "aspect-[3/4]" : "aspect-[16/11]"
+                                }`}
+                            >
+                                <img
+                                    src={cert.image}
+                                    alt={cert.title}
+                                    loading="lazy"
+                                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+                                />
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                                 {cert.badge && (
                                     <span className="absolute left-2.5 top-2.5 rounded-full border border-white/30 bg-slate-950/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
                                         {cert.badge}
@@ -200,7 +197,8 @@ export default function CertificatesSection() {
                             </p>
                         </div>
                     </motion.article>
-                ))}
+                    );
+                })}
             </div>
 
             {activeFilter === "All" && filteredCertificates.length > INITIAL_VISIBLE && (
@@ -260,20 +258,12 @@ export default function CertificatesSection() {
                                         </button>
                                     </div>
 
-                                    <div className="relative flex min-h-0 flex-1 items-center justify-center bg-slate-900 p-3 sm:p-5">
-                                        {selectedCert.image.toLowerCase().endsWith(".pdf") ? (
-                                            <iframe
-                                                src={selectedCert.image}
-                                                title={selectedCert.title}
-                                                className="h-[68vh] w-full rounded-lg border-0 bg-white shadow-2xl"
-                                            />
-                                        ) : (
-                                            <img
-                                                src={selectedCert.image}
-                                                alt={selectedCert.title}
-                                                className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
-                                            />
-                                        )}
+                                    <div className="relative flex min-h-0 flex-1 items-center justify-center bg-slate-100 p-3 sm:p-5">
+                                        <img
+                                            src={selectedCert.image}
+                                            alt={selectedCert.title}
+                                            className="max-h-[72vh] w-auto max-w-full rounded-lg object-contain shadow-xl"
+                                        />
 
                                         {filteredCertificates.length > 1 && (
                                             <>
