@@ -153,7 +153,7 @@ export default function HeroSection() {
                     </div>
                 </div>
 
-                <div className="order-1 flex min-w-0 justify-center lg:order-2 lg:justify-end">
+                <div className="order-1 flex min-w-0 justify-center lg:order-2 lg:justify-center">
                     <ProfileImage />
                 </div>
             </div>
@@ -165,24 +165,49 @@ export default function HeroSection() {
 function ProfileImage() {
     return (
         <motion.div
-            initial={{ opacity: 0, scale: 0.84, y: 24 }}
+            initial={{ opacity: 0, scale: 0.9, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative flex h-[280px] w-[280px] items-center justify-center sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]"
+            className="relative flex w-full max-w-[300px] flex-col items-center sm:max-w-[380px] lg:max-w-[430px]"
         >
-            <div className="absolute inset-4 rounded-[3rem] border border-indigo-200 bg-white/70 shadow-[0_28px_90px_rgba(79,70,229,0.16)] backdrop-blur-xl rotate-6" />
-            <div className="absolute inset-8 rounded-[2.5rem] bg-gradient-to-br from-cyan-200/70 via-indigo-200/70 to-violet-200/70 -rotate-6" />
-            <div className="hidden sm:block absolute left-1 top-14 h-14 w-14 rounded-2xl border border-white bg-white/90 shadow-xl" />
-            <div className="hidden sm:block absolute bottom-10 right-0 h-20 w-20 rounded-[1.5rem] border border-white bg-slate-950 shadow-xl" />
-            <div className="relative z-10 h-[68%] w-[68%] min-h-[210px] min-w-[210px] rounded-[2.5rem] border border-white bg-white p-2 shadow-[0_24px_70px_rgba(15,23,42,0.2)] sm:min-h-[250px] sm:min-w-[250px]">
-                <img
-                    src="images/profile.png"
-                    alt="Samaksh Rastogi"
-                    className="h-full w-full rounded-[2rem] object-cover"
-                />
+            {/* Ambient Glow */}
+            <div className="pointer-events-none absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-cyan-300/30 via-indigo-300/25 to-fuchsia-300/25 blur-2xl" />
+
+            {/* Floating Recruiter Badges (sm+) */}
+            <div className="hidden sm:flex absolute -left-5 top-8 z-20 items-center gap-2 rounded-2xl border border-slate-900/10 bg-white/95 px-3.5 py-2 text-xs font-extrabold text-slate-800 shadow-[0_14px_35px_rgba(15,23,42,0.12)] backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-indigo-500" />
+                Ex-Nokia Intern
             </div>
-            <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/95 px-4 py-2 text-xs font-black text-slate-700 shadow-lg">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" /> Building production systems
+
+            <div className="hidden sm:flex absolute -right-4 top-20 z-20 items-center gap-2 rounded-2xl border border-indigo-200/80 bg-slate-950 px-3.5 py-2 text-xs font-bold text-white shadow-[0_14px_35px_rgba(15,23,42,0.2)]">
+                <span className="h-2 w-2 rounded-full bg-cyan-400" />
+                Python · Next.js
+            </div>
+
+            {/* Gradient Ring Developer Card */}
+            <div className="group relative z-10 w-full rounded-[2.25rem] bg-gradient-to-br from-cyan-400/50 via-indigo-500/45 to-violet-500/50 p-[2px] shadow-[0_28px_80px_rgba(79,70,229,0.18)] transition-transform duration-300 hover:-translate-y-1">
+                <div className="overflow-hidden rounded-[2.15rem] bg-white/95 p-3 backdrop-blur-xl sm:p-4">
+                    <div className="relative aspect-square w-full overflow-hidden rounded-[1.65rem] border border-slate-900/10 bg-slate-100">
+                        <img
+                            src="images/profile.png"
+                            alt="Samaksh Rastogi"
+                            className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                        />
+                        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/95 px-3.5 py-1.5 text-[11px] font-black text-slate-800 shadow-lg backdrop-blur-md sm:text-xs">
+                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                            Building SK Workspace
+                        </div>
+                    </div>
+
+                    {/* Developer Quick Strip */}
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-900/5 bg-slate-50/90 px-3 py-2 text-[11px] font-bold text-slate-600">
+                        <span>Gurugram, IN</span>
+                        <span className="text-slate-300">•</span>
+                        <span>B.Tech IT &apos;26</span>
+                        <span className="text-slate-300">•</span>
+                        <span className="text-emerald-700">Available for Roles</span>
+                    </div>
+                </div>
             </div>
         </motion.div>
     );
