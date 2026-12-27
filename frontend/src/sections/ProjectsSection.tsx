@@ -182,21 +182,28 @@ export default function ProjectsSection() {
 
 function FeaturedProject({ project }: { project: Project }) {
     const workspaces = project.workspaces || [];
+    const [activeWorkspaceIndex, setActiveWorkspaceIndex] = useState<number | null>(null);
+    const activeWorkspace =
+        activeWorkspaceIndex !== null ? workspaces[activeWorkspaceIndex] ?? null : null;
 
     return (
         <motion.article
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="gsap-card group relative w-full overflow-hidden rounded-2xl border border-slate-900/10 bg-white/90 p-3 sm:p-5 shadow-lg backdrop-blur-xl"
+            className="group relative w-full overflow-hidden rounded-2xl border border-slate-900/10 bg-white p-3 sm:p-5 shadow-lg"
         >
             <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-4 sm:gap-6 items-center">
-                {/* LEFT: LIVE PREVIEW IN DESKTOP FORMAT */}
+                {/* LEFT: CRISP STATIC PREVIEW / SELECTED ENGINE / OPT-IN LIVE IFRAME */}
                 <div className="flex min-w-0 flex-col justify-center">
-                    <ProjectVisual project={project} />
+                    <ProjectVisual
+                        project={project}
+                        activeWorkspace={activeWorkspace}
+                        onClearWorkspace={() => setActiveWorkspaceIndex(null)}
+                    />
                 </div>
 
-                {/* RIGHT: DETAILS & ALL 6 CORE WORKSPACES */}
+                {/* RIGHT: REAL SK HUB LOGO & INTERACTIVE 6 CORE WORKSPACES */}
                 <div className="flex min-w-0 flex-col justify-center">
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">
@@ -207,28 +214,50 @@ function FeaturedProject({ project }: { project: Project }) {
                         </span>
                     </div>
 
-                    <h3 className="mt-1 text-xl sm:text-2xl font-black tracking-tight text-slate-950">
-                        {project.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    <div className="mt-2 flex items-center gap-2.5">
+                        <img
+                            src="/images/sk-hub-logo.png"
+                            alt="SK Hub"
+                            className="h-8 w-auto object-contain sm:h-9"
+                        />
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
                         {project.description}
                     </p>
 
-                    {/* CORE WORKSPACES - 2x3 GRID FROM constants.ts */}
+                    {/* CORE WORKSPACES - INTERACTIVE 2x3 GRID FROM constants.ts */}
                     <div className="mt-3 space-y-1.5">
                         <div className="flex items-center justify-between">
                             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                                Core Workspaces &amp; Engines ({workspaces.length})
+                                Core Workspaces &amp; Engines ({workspaces.length}) — click to inspect
                             </span>
+                            {activeWorkspace && (
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveWorkspaceIndex(null)}
+                                    className="text-[10px] font-bold text-indigo-600 hover:underline"
+                                >
+                                    Reset
+                                </button>
+                            )}
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {workspaces.map((ws) => {
+                            {workspaces.map((ws, idx) => {
                                 const style = getWorkspaceStyle(ws.title);
                                 const Icon = style.icon;
+                                const isSelected = activeWorkspaceIndex === idx;
                                 return (
-                                    <div
+                                    <button
+                                        type="button"
                                         key={ws.title}
-                                        className="flex items-start gap-2 rounded-xl border border-slate-900/5 bg-slate-50/80 p-2 transition hover:border-indigo-200 hover:bg-white"
+                                        onClick={() =>
+                                            setActiveWorkspaceIndex(isSelected ? null : idx)
+                                        }
+                                        className={`flex items-start gap-2 rounded-xl border p-2 text-left transition ${
+                                            isSelected
+                                                ? "border-indigo-400 bg-indigo-50/90 shadow-sm ring-1 ring-indigo-300/60"
+                                                : "border-slate-900/5 bg-slate-50/80 hover:border-indigo-200 hover:bg-white"
+                                        }`}
                                     >
                                         <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-[10px] font-bold ${style.badge}`}>
                                             <Icon size={12} />
@@ -239,7 +268,7 @@ function FeaturedProject({ project }: { project: Project }) {
                                                 {ws.subtitle}
                                             </p>
                                         </div>
-                                    </div>
+                                    </button>
                                 );
                             })}
                         </div>
@@ -276,105 +305,165 @@ function FeaturedProject({ project }: { project: Project }) {
     );
 }
 
-function ProjectVisual({ project }: { project: Project }) {
+function ProjectVisual({
+    project,
+    activeWorkspace,
+    onClearWorkspace,
+}: {
+    project: Project;
+    activeWorkspace: NonNullable<Project["workspaces"]>[number] | null;
+    onClearWorkspace: () => void;
+}) {
+    const [showLiveIframe, setShowLiveIframe] = useState(false);
     const [iframeLoaded, setIframeLoaded] = useState(false);
-    const [loadTimedOut, setLoadTimedOut] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
     const [scale, setScale] = useState(0);
 
     useEffect(() => {
-        if (iframeLoaded) return;
-        const timer = setTimeout(() => setLoadTimedOut(true), 6000);
-        return () => clearTimeout(timer);
-    }, [iframeLoaded]);
-
-    useEffect(() => {
+        if (!showLiveIframe) return;
         const el = containerRef.current;
         if (!el) return;
 
         const updateScale = () => {
             const width = el.clientWidth;
-            if (width > 0) {
-                setScale(width / 1280);
-            }
+            if (width > 0) setScale(width / 1280);
         };
 
         updateScale();
         const observer = new ResizeObserver(updateScale);
         observer.observe(el);
-        window.addEventListener("resize", updateScale);
-        return () => {
-            observer.disconnect();
-            window.removeEventListener("resize", updateScale);
-        };
-    }, []);
+        return () => observer.disconnect();
+    }, [showLiveIframe]);
+
+    const activeStyle = activeWorkspace ? getWorkspaceStyle(activeWorkspace.title) : null;
+    const ActiveIcon = activeStyle?.icon;
 
     return (
-        <div className="p-0.5 sm:p-3">
+        <div className="p-0.5 sm:p-2">
             <div className="overflow-hidden rounded-xl border border-slate-900/15 bg-slate-950 shadow-md">
-                {/* Browser-style Live Preview Header */}
+                {/* Browser-style Header */}
                 <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-slate-900/95 px-3 py-1.5">
                     <div className="flex items-center gap-1.5 min-w-0">
                         <span className="h-2 w-2 rounded-full bg-rose-400/80" />
                         <span className="h-2 w-2 rounded-full bg-amber-400/80" />
                         <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
                         <span className="ml-2 truncate font-mono text-[10px] text-slate-400">
-                            sk-hub.in
+                            {activeWorkspace ? `sk-hub.in · ${activeWorkspace.title}` : "sk-hub.in"}
                         </span>
                     </div>
-                    {project.live && (
-                        <a
-                            href={project.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-200 transition hover:bg-indigo-500 hover:text-white"
-                        >
-                            Open <ArrowUpRight size={11} />
-                        </a>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                        {project.live && !activeWorkspace && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setShowLiveIframe((prev) => !prev);
+                                    setIframeLoaded(false);
+                                }}
+                                className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-200 transition hover:bg-indigo-500 hover:text-white"
+                            >
+                                {showLiveIframe ? "Static View" : "Live Preview"}
+                            </button>
+                        )}
+                        {project.live && (
+                            <a
+                                href={project.live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex shrink-0 items-center gap-1 rounded-md bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white transition hover:bg-indigo-500"
+                            >
+                                Open <ArrowUpRight size={11} />
+                            </a>
+                        )}
+                    </div>
                 </div>
 
                 <div
                     ref={containerRef}
-                    className="group/browser relative aspect-[16/10] w-full overflow-hidden bg-slate-950"
+                    className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950"
                 >
-                    {!iframeLoaded && (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950 p-4 text-center text-xs font-medium text-slate-400">
-                            <span>
-                                {loadTimedOut
-                                    ? "Live preview is waking up..."
-                                    : "Loading live preview..."}
-                            </span>
-                            {loadTimedOut && project.live && (
+                    {activeWorkspace && activeStyle && ActiveIcon ? (
+                        <div className="flex h-full flex-col justify-between bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 p-5 text-white sm:p-6">
+                            <div>
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${activeStyle.badge}`}>
+                                        <ActiveIcon size={19} />
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={onClearWorkspace}
+                                        className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-bold text-slate-200 hover:bg-white/15"
+                                    >
+                                        Back to Preview
+                                    </button>
+                                </div>
+                                <h4 className="mt-4 text-xl font-black tracking-tight sm:text-2xl">
+                                    {activeWorkspace.title}
+                                </h4>
+                                <p className="mt-1.5 text-xs font-semibold text-cyan-300 sm:text-sm">
+                                    {activeWorkspace.subtitle}
+                                </p>
+                                <p className="mt-3 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                                    Part of the unified SK Hub platform — accessible under one account with shared authentication, role-based access, and responsive dashboards.
+                                </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 pt-4">
                                 <a
-                                    href={project.live}
+                                    href={project.live || "https://sk-hub.in"}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-indigo-500 transition"
+                                    className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-black text-slate-950 shadow-sm transition hover:bg-cyan-300"
                                 >
-                                    Open sk-hub.in <ArrowUpRight size={12} />
+                                    Launch on SK Hub <ArrowUpRight size={13} />
                                 </a>
-                            )}
+                            </div>
                         </div>
-                    )}
-
-                    {/* Zoomed-out 1280x800 desktop live preview across all screen sizes */}
-                    {project.live && scale > 0 && (
-                        <iframe
-                            src={project.live}
-                            loading="lazy"
-                            title="SK Hub Live Desktop Preview"
-                            onLoad={() => setIframeLoaded(true)}
-                            className="absolute top-0 left-0 border-0"
-                            style={{
-                                width: "1280px",
-                                minWidth: "1280px",
-                                maxWidth: "none",
-                                height: "800px",
-                                transform: `scale(${scale})`,
-                                transformOrigin: "top left",
-                            }}
-                        />
+                    ) : showLiveIframe && project.live ? (
+                        <>
+                            {!iframeLoaded && (
+                                <div className="absolute inset-0 flex items-center justify-center bg-slate-950 text-xs font-medium text-slate-400">
+                                    Loading live preview...
+                                </div>
+                            )}
+                            {scale > 0 && (
+                                <iframe
+                                    src={project.live}
+                                    title="SK Hub Live Desktop Preview"
+                                    onLoad={() => setIframeLoaded(true)}
+                                    className="absolute top-0 left-0 border-0"
+                                    style={{
+                                        width: "1280px",
+                                        minWidth: "1280px",
+                                        maxWidth: "none",
+                                        height: "800px",
+                                        transform: `scale(${scale})`,
+                                        transformOrigin: "top left",
+                                    }}
+                                />
+                            )}
+                        </>
+                    ) : (
+                        <div className="relative h-full w-full">
+                            <img
+                                src="/images/sk-control-preview.png"
+                                alt="SK Hub Platform Dashboard Preview"
+                                className="h-full w-full object-cover object-top"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-linear-to-t from-slate-950/90 via-slate-950/55 to-transparent p-3 pt-10">
+                                <div className="flex items-center gap-2">
+                                    <img src="/images/sk-hub-icon.png" alt="" className="h-6 w-6 rounded-md bg-white p-0.5 object-contain" />
+                                    <span className="text-[11px] font-bold text-white">
+                                        6 Integrated AI Engines · Live on sk-hub.in
+                                    </span>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowLiveIframe(true)}
+                                    className="rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-black text-slate-950 shadow-sm transition hover:bg-cyan-300"
+                                >
+                                    Load Live
+                                </button>
+                            </div>
+                        </div>
                     )}
                 </div>
             </div>

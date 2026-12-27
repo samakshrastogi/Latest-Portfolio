@@ -11,7 +11,6 @@ const navItems = [
     { label: "Experience", id: "experience" },
     { label: "Systems", id: "systems" },
     { label: "Certificates", id: "certificates" },
-    { label: "Resume", id: "resume" },
     { label: "Contact", id: "contact" },
 ];
 

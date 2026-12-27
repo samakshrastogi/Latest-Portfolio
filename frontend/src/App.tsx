@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CursorGlow from "./components/CursorGlow";
 import ScrollProgress from "./components/ScrollProgress";
+import SeasonalOverlay from "./components/SeasonalOverlay";
+import SamaThemePage from "./pages/SamaThemePage";
 import logo from "./assets/logo.png";
 
 import HeroSection from "./sections/HeroSection";
@@ -12,12 +14,42 @@ import ExperienceSection from "./sections/ExperienceSection";
 import SystemsSection from "./sections/SystemsSection";
 import CertificatesSection from "./sections/CertificatesSection";
 import ContactSection from "./sections/ContactSection";
-import ResumeSection from "./sections/ResumeSection";
 import { useGsapAnimations } from "./hooks/useGsapAnimations";
+import {
+  getStoredSeasonalPreference,
+  resolveActiveSeasonalTheme,
+  setStoredSeasonalPreference,
+  type SeasonalPreference,
+} from "./lib/seasonalTheme";
 
 // Main portfolio layout
 export default function App() {
   useGsapAnimations();
+
+  const [isSamaRoute, setIsSamaRoute] = useState(
+    () => typeof window !== "undefined" && window.location.pathname.replace(/\/+$/, "") === "/sama"
+  );
+  const [seasonalPref, setSeasonalPref] = useState<SeasonalPreference>(
+    () => getStoredSeasonalPreference()
+  );
+
+  const activeTheme = resolveActiveSeasonalTheme(seasonalPref);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsSamaRoute(window.location.pathname.replace(/\/+$/, "") === "/sama");
+    };
+    const onSeasonalChange = (event: Event) => {
+      const next = (event as CustomEvent<SeasonalPreference>).detail;
+      setSeasonalPref(next);
+    };
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("portfolio:seasonal-change", onSeasonalChange);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("portfolio:seasonal-change", onSeasonalChange);
+    };
+  }, []);
 
   useEffect(() => {
     const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
@@ -45,30 +77,67 @@ export default function App() {
     };
   }, []);
 
+  const handleSelectSeasonal = (pref: SeasonalPreference) => {
+    setSeasonalPref(pref);
+    setStoredSeasonalPreference(pref);
+  };
+
+  const navigateHome = () => {
+    window.history.pushState({}, "", "/");
+    setIsSamaRoute(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="relative overflow-x-hidden text-slate-950">
-      <Navbar />
+      {/* Lightweight static background coordinated with active seasonal theme */}
+      <div
+        className="fixed inset-0 -z-50 transition-colors duration-500"
+        style={{
+          background: activeTheme
+            ? activeTheme.pageBg
+            : "linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #eef2ff 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-30"
+        style={{
+          background:
+            "radial-gradient(circle at 8% 12%, rgba(34, 211, 238, 0.14), transparent 38%), radial-gradient(circle at 92% 86%, rgba(99, 102, 241, 0.14), transparent 40%)",
+        }}
+      />
+      <div className="fixed inset-0 -z-20 opacity-[0.28] bg-[linear-gradient(to_right,rgba(15,23,42,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.08)_1px,transparent_1px)] bg-[size:60px_60px]" />
 
-      <div className="fixed inset-0 -z-50 bg-linear-to-br from-slate-50 via-white to-indigo-50/80" />
-      <div data-gsap-orb="left" className="fixed top-[-160px] left-[-160px] h-[460px] w-[460px] rounded-full bg-cyan-300/20 blur-[120px] -z-30" />
-      <div data-gsap-orb="right" className="fixed bottom-[-160px] right-[-120px] h-[460px] w-[460px] rounded-full bg-indigo-300/20 blur-[120px] -z-30" />
-      <div className="fixed inset-0 -z-20 opacity-[0.3] bg-[linear-gradient(to_right,rgba(15,23,42,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.08)_1px,transparent_1px)] bg-[size:60px_60px]" />
+      {/* Seasonal & Festival ambient layer */}
+      <SeasonalOverlay theme={activeTheme} />
 
-      <ScrollProgress />
-      <CursorGlow />
+      {isSamaRoute ? (
+        <SamaThemePage
+          preference={seasonalPref}
+          activeTheme={activeTheme}
+          onSelect={handleSelectSeasonal}
+          onBack={navigateHome}
+        />
+      ) : (
+        <>
+          <Navbar />
+          <ScrollProgress />
+          <CursorGlow />
 
-      <main className="relative z-10">
-        <HeroSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <ExperienceSection />
-        <SystemsSection />
-        <CertificatesSection />
-        <ResumeSection />
-        <ContactSection />
-      </main>
+          <main className="relative z-10">
+            <HeroSection />
+            <SkillsSection />
+            <ProjectsSection />
+            <ExperienceSection />
+            <SystemsSection />
+            <CertificatesSection />
+            <ContactSection />
+          </main>
 
-      <Footer />
+          <Footer />
+        </>
+      )}
     </div>
   );
 }
