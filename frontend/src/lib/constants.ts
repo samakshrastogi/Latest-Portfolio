@@ -131,25 +131,46 @@ export const projects: Project[] = [
                 title: "Shorts Studio",
                 subtitle: "YouTube Shorts Automation",
                 description:
-                    "Video automation platform featuring in-browser video splitting, AI-assisted SEO generation, Cloudinary storage, and multi-channel Google OAuth publishing.",
+                    "Turn long videos into 9:16 vertical Shorts with custom hooks, Cloudinary rendering, MP4 downloads, and automated YouTube scheduling.",
                 tags: ["Video Splitting", "AI SEO", "Google OAuth"],
             },
             {
-                title: "B2E Suite",
-                subtitle: "5-Engine Business & Engineering Suite",
+                title: "Web Engine",
+                subtitle: "Website Testing & Diagnostics",
                 description:
-                    "Unified suite spanning Web Engine, Growth Engine, Audit Lab (50-parameter code scoring), Sales Engine CRM, and Support Engine AI widget.",
-                tags: ["Web & Growth", "50-Param Audit", "CRM & Support"],
+                    "Audit page speed, SEO fundamentals, mobile responsiveness, and reliability with clear diagnostics and actionable fixes before launch.",
+                tags: ["Speed & SEO", "Diagnostics", "QA Scans"],
+            },
+            {
+                title: "Audit Engine",
+                subtitle: "Security & Readiness Gate",
+                description:
+                    "Scan GitHub repos and ZIP archives for security vulnerabilities, performance bottlenecks, and release blockers with fix simulations and PR tools.",
+                tags: ["SAST & Secrets", "Fix Simulation", "GitHub PR"],
+            },
+            {
+                title: "Games",
+                subtitle: "Couple Games, Chess & Ludo",
+                description:
+                    "Play 9 live-synced Couple Games alongside Chess and Ludo using one unified invite room across phones, tablets, and desktop.",
+                tags: ["Live Sync", "AI Chess Bot", "Unified Room"],
             },
             {
                 title: "Exam Prep Engine",
                 subtitle: "AI-Based Examination Platform",
                 description:
-                    "Interactive exam platform with timed assessments, previous-year questions (PYQs), automated scoring, progress analytics, and Gemini AI mentoring.",
+                    "Interactive exam platform with syllabus guides, 20-year PYQs, timed mock tests, automated scoring, analytics, and Gemini AI mentoring.",
                 tags: ["Timed Simulator", "PYQs", "AI Mentor"],
             },
+            {
+                title: "Resume Engine",
+                subtitle: "ATS Resume Tailor & Autofill",
+                description:
+                    "Tailor resumes to any job description with higher ATS match, balanced 1-page PDF exports, job tracking, and one-click Chrome autofill.",
+                tags: ["ATS Match", "1-Page PDF", "Chrome Extension"],
+            },
         ],
-        live: "https://sk-control.onrender.com/",
+        live: "https://sk-hub.in/",
         status: "Active",
         featured: true,
         position: 1,
@@ -175,10 +196,61 @@ export const projects: Project[] = [
             "In-browser video splitting, AI SEO generation, and Cloudinary media storage",
             "MongoDB-backed timezone scheduling, publishing queues, and multi-channel YouTube OAuth",
         ],
-        live: "https://sk-control.onrender.com/shorts-studio",
+        live: "https://sk-hub.in/shorts-studio",
         status: "Active",
         featured: false,
         position: 2,
+    },
+    {
+        id: "web-engine",
+        title: "Web Engine",
+        category: "Website Testing & Diagnostics",
+        description:
+            "Built an automated web diagnostics platform that scans websites for loading speed, SEO fundamentals, mobile responsiveness, and reliability with actionable reports and exportable QA summaries.",
+        date: "2026",
+        tech: ["Next.js 16", "TypeScript", "MongoDB", "Playwright", "REST APIs"],
+        highlights: [
+            "Multi-page crawling with speed, SEO, accessibility, and responsiveness checks",
+            "Actionable diagnostics, burst resilience probing, and exportable QA reports",
+        ],
+        live: "https://sk-hub.in/web-engine",
+        status: "Active",
+        featured: false,
+        position: 3,
+    },
+    {
+        id: "audit-engine",
+        title: "Audit Engine",
+        category: "Security & Production Readiness",
+        description:
+            "Engineered a codebase auditing platform that scans GitHub repositories and ZIP archives for security vulnerabilities, performance issues, and release blockers with readiness scoring, fix simulations, and GitHub PR automation.",
+        date: "2026",
+        tech: ["Next.js 16", "TypeScript", "AST Analysis", "GitHub OAuth", "MongoDB"],
+        highlights: [
+            "Static security, auth guard, database, and performance scanning with evidence-backed findings",
+            "Before/after readiness score simulation, AI fix prompts, and automated GitHub Pull Requests",
+        ],
+        live: "https://sk-hub.in/audit-lab",
+        status: "Active",
+        featured: false,
+        position: 4,
+    },
+    {
+        id: "games-hub",
+        title: "Games",
+        category: "Realtime Multiplayer Hub",
+        description:
+            "Created a unified multiplayer games hub combining 9 live-synced Couple Games, Chess with AI bot difficulty tiers and online matchmaking, and 2–4 player Ludo connected through a single shareable room link.",
+        date: "2026",
+        tech: ["Next.js 16", "TypeScript", "MongoDB", "Realtime Sync", "Chess Engine"],
+        highlights: [
+            "Single unified invite room supporting 2–4 players across Couple Games, Chess, and Ludo",
+            "9 multilingual interactive games (EN, Hindi, Hinglish) plus AI Chess bot and puzzles",
+        ],
+        live: "https://sk-hub.in/games",
+        status: "Active",
+        featured: false,
+        position: 5,
     },
     {
         id: "exam-prep-engine",
@@ -199,10 +271,27 @@ export const projects: Project[] = [
             "Curated exams, Blueprints, PYQs, and timed exam Simulator with automated scoring",
             "Attempt review, Daily Prep workflows, progress analytics, and Gemini AI Mentor",
         ],
-        live: "https://sk-control.onrender.com/quiz-engine",
+        live: "https://sk-hub.in/quiz-engine",
         status: "Active",
         featured: false,
-        position: 3,
+        position: 6,
+    },
+    {
+        id: "resume-engine",
+        title: "Resume Engine",
+        category: "ATS Resume Tailor & Chrome Extension",
+        description:
+            "Built an ATS-focused resume tailoring platform with PDF/text parsing, JD keyword matching, balanced 1-page PDF exports, job application tracking, and a companion Chrome extension for auto-scanning and 1-click form autofill.",
+        date: "2026",
+        tech: ["Next.js 16", "TypeScript", "Chrome Extension MV3", "MongoDB", "Google Gemini"],
+        highlights: [
+            "JD keyword alignment, relevance-ranked bullets, and faithful auto-fit 1-page PDF generation",
+            "Companion Chrome side-panel extension with auto-refresh, last-job persistence, and autofill",
+        ],
+        live: "https://sk-hub.in/resume-tailor",
+        status: "Active",
+        featured: false,
+        position: 7,
     },
 ];
 

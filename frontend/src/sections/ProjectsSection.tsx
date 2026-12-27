@@ -125,18 +125,18 @@ function FeaturedProject({ project }: { project: Project }) {
         {
             num: "02",
             icon: Briefcase,
-            name: "B2E Suite",
-            badge: "5 Engines",
+            name: "Web & Audit Engines",
+            badge: "Diagnostics & Security",
             color: "text-cyan-600 bg-cyan-50 border-cyan-200",
-            desc: "Web Engine, Growth Engine, Audit Lab (50-param code scoring), Sales CRM, and Support AI widget.",
+            desc: "Website speed/SEO diagnostics (Web Engine) and codebase security auditing with PR automation (Audit Engine).",
         },
         {
             num: "03",
             icon: GraduationCap,
-            name: "Exam Prep Engine",
-            badge: "AI Mentor",
+            name: "Games, Exam Prep & Resume",
+            badge: "Realtime & AI Tools",
             color: "text-purple-600 bg-purple-50 border-purple-200",
-            desc: "Timed assessments, PYQs, automated scoring, progress analytics, and Google Gemini AI mentoring.",
+            desc: "Unified multiplayer Games hub, timed Exam Prep simulator with AI Mentor, and ATS Resume Engine + Chrome autofill.",
         },
     ];
 
@@ -269,7 +269,7 @@ function ProjectVisual({ project }: { project: Project }) {
                         <span className="h-2 w-2 rounded-full bg-amber-400/80" />
                         <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
                         <span className="ml-2 truncate font-mono text-[10px] text-slate-400">
-                            sk-control.onrender.com
+                            sk-hub.in
                         </span>
                     </div>
                     {project.live && (
