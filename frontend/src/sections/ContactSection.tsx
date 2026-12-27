@@ -102,7 +102,7 @@ export default function ContactSection() {
 
                     <div className="relative mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
                         <a
-                            href="/Samaksh_Rastogi_FlowCV_Resume_2026-12-27.pdf"
+                            href="/Samaksh_Rastogi_Resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-slate-950 shadow-sm transition hover:bg-cyan-300"
@@ -110,7 +110,7 @@ export default function ContactSection() {
                             <ExternalLink size={14} /> View Resume
                         </a>
                         <a
-                            href="/Samaksh_Rastogi_FlowCV_Resume_2026-12-27.pdf"
+                            href="/Samaksh_Rastogi_Resume.pdf"
                             download="Samaksh_Rastogi_Resume.pdf"
                             className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-black text-white transition hover:bg-white/20"
                         >
@@ -147,7 +147,7 @@ export default function ContactSection() {
 
                         <a
                             href={`mailto:${EMAIL}`}
-                            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-indigo-600 to-violet-600 px-5 py-3 text-sm font-black text-white shadow-md shadow-indigo-500/20 transition hover:brightness-110"
+                            className="season-btn-bg mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black text-white shadow-md transition hover:brightness-110"
                         >
                             <Mail size={16} /> Send Email
                         </a>

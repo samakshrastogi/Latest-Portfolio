@@ -12,6 +12,28 @@
   --card: rgba(255, 255, 255, 0.82);
   --border: rgba(15, 23, 42, 0.1);
   --accent: #4f46e5;
+  --season-primary: #4f46e5;
+  --season-secondary: #06b6d4;
+  --season-tint: rgba(79, 70, 229, 0.08);
+  --season-border: rgba(15, 23, 42, 0.1);
+  --season-btn: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --season-heading: linear-gradient(90deg, #020617 0%, #312e81 55%, #475569 100%);
+}
+
+.season-heading-text {
+  background-image: var(--season-heading);
+}
+
+.season-btn-bg {
+  background-image: var(--season-btn);
+}
+
+.season-primary-bg {
+  background-color: var(--season-primary);
+}
+
+.season-primary-text {
+  color: var(--season-primary);
 }
 
 html {

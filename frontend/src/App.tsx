@@ -36,6 +36,30 @@ export default function App() {
   const activeTheme = resolveActiveSeasonalTheme(seasonalPref);
 
   useEffect(() => {
+    const root = document.documentElement;
+    if (!activeTheme) {
+      root.style.setProperty("--season-primary", "#4f46e5");
+      root.style.setProperty("--season-secondary", "#06b6d4");
+      root.style.setProperty("--season-tint", "rgba(79, 70, 229, 0.08)");
+      root.style.setProperty("--season-border", "rgba(15, 23, 42, 0.1)");
+      root.style.setProperty("--season-btn", "linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)");
+      root.style.setProperty("--season-heading", "linear-gradient(90deg, #020617 0%, #312e81 55%, #475569 100%)");
+      return;
+    }
+
+    const primary = activeTheme.accentColor;
+    const secondary = activeTheme.swatch[2] !== "#ffffff" && activeTheme.swatch[2] !== "#ecfdf5"
+      ? activeTheme.swatch[2]
+      : activeTheme.swatch[0];
+    root.style.setProperty("--season-primary", primary);
+    root.style.setProperty("--season-secondary", secondary);
+    root.style.setProperty("--season-tint", `${primary}18`);
+    root.style.setProperty("--season-border", `${primary}36`);
+    root.style.setProperty("--season-btn", `linear-gradient(135deg, ${primary} 0%, ${secondary} 100%)`);
+    root.style.setProperty("--season-heading", `linear-gradient(90deg, #020617 0%, ${primary} 60%, ${secondary} 100%)`);
+  }, [activeTheme]);
+
+  useEffect(() => {
     const onPopState = () => {
       setIsSamaRoute(window.location.pathname.replace(/\/+$/, "") === "/sama");
     };

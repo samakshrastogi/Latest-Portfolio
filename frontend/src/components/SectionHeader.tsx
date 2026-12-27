@@ -20,7 +20,7 @@ export default function SectionHeader({
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-linear-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-2xl font-black leading-tight text-transparent sm:text-3xl md:text-4xl"
+                className="season-heading-text bg-clip-text text-2xl font-black leading-tight text-transparent sm:text-3xl md:text-4xl"
             >
                 {title}
             </motion.h2>

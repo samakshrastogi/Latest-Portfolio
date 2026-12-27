@@ -13,20 +13,6 @@ interface SamaThemePageProps {
     onBack: () => void;
 }
 
-const DATE_ORDER: Record<string, number> = {
-    "new-year": 1,
-    lohri: 2,
-    "republic-day": 3,
-    holi: 4,
-    summer: 5,
-    rainy: 6,
-    "independence-day": 7,
-    diwali: 8,
-    chhath: 9,
-    winter: 10,
-    christmas: 11,
-};
-
 export default function SamaThemePage({
     preference,
     activeTheme,
@@ -35,9 +21,7 @@ export default function SamaThemePage({
 }: SamaThemePageProps) {
     const autoDetectedId = detectAutoSeasonalTheme();
     const autoTheme = SEASONAL_THEMES.find((t) => t.id === autoDetectedId);
-    const orderedThemes = [...SEASONAL_THEMES].sort(
-        (a, b) => (DATE_ORDER[a.id] ?? 99) - (DATE_ORDER[b.id] ?? 99)
-    );
+    const orderedThemes = SEASONAL_THEMES;
 
     return (
         <div className="relative z-10 min-h-screen w-full px-4 py-8 sm:px-6 lg:px-10">
