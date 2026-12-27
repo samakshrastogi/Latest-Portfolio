@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { FiMail, FiCopy } from "react-icons/fi";
+import { FiMail, FiCopy, FiCheck } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useState, useRef } from "react";
 import SectionWrapper from "../components/SectionWrapper";
+import SectionHeader from "../components/SectionHeader";
 
 export default function ContactSection() {
     const [copied, setCopied] = useState(false);
@@ -30,31 +31,20 @@ export default function ContactSection() {
     return (
         <SectionWrapper id="contact" variant="default">
 
-            {/* HEADER */}
-            <div className="text-center mb-8 sm:mb-12">
-                <motion.h2
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    className="mx-auto max-w-sm bg-linear-to-r from-slate-950 to-slate-500 bg-clip-text text-3xl font-bold leading-tight text-transparent sm:max-w-xl sm:text-4xl md:text-5xl"
-                >
-                    Let’s Connect
-                </motion.h2>
-
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate-500 sm:max-w-xl sm:text-base"
-                >
-                    Open to opportunities where I can contribute to scalable, reliable production systems.
-                </motion.p>
-            </div>
+            <SectionHeader
+                eyebrow="Contact"
+                icon={<FiMail size={12} />}
+                title="Let’s Connect"
+                subtitle="Open to opportunities where I can contribute to scalable, reliable production systems."
+                className="mb-8 sm:mb-12"
+            />
 
             {/* CARD */}
             <motion.div
                 onMouseMove={handleMouseMove}
-                initial={{ opacity: 0, y: 60 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 className="gsap-card relative mx-auto max-w-2xl rounded-3xl bg-linear-to-br from-indigo-500/40 via-purple-500/25 to-white/10 p-px"
             >
                 <div className="relative overflow-hidden rounded-3xl border border-slate-900/10 bg-white/90 p-5 text-center backdrop-blur-xl sm:p-7">
@@ -117,16 +107,18 @@ export default function ContactSection() {
                         </div>
 
                         <button
+                            type="button"
                             onClick={copyEmail}
                             aria-label="Copy email"
-                            className="shrink-0 rounded-lg bg-slate-100 p-2 hover:bg-indigo-500/20 transition"
+                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold transition ${
+                                copied
+                                    ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                                    : "border-slate-900/10 bg-slate-100 text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                            }`}
                         >
-                            <FiCopy size={14} />
+                            {copied ? <FiCheck size={14} /> : <FiCopy size={14} />}
+                            {copied ? "Copied!" : "Copy"}
                         </button>
-
-                        {copied && (
-                            <span className="shrink-0 text-emerald-600 text-xs">Copied</span>
-                        )}
                     </div>
 
                     {/* BUTTON GRID */}
@@ -166,11 +158,6 @@ export default function ContactSection() {
                     </div>
                 </div>
             </motion.div>
-
-            {/* FOOTER */}
-            <div className="text-center text-slate-500 text-xs sm:text-sm mt-14">
-                © {new Date().getFullYear()} Samaksh Rastogi · Engineering production systems
-            </div>
 
         </SectionWrapper>
     );

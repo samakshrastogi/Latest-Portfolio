@@ -1,5 +1,6 @@
 ﻿import { motion } from "framer-motion";
 import SectionWrapper from "../components/SectionWrapper";
+import SectionHeader from "../components/SectionHeader";
 import { useState, type ReactNode } from "react";
 import { skills as skillData, type SkillGroup } from "../lib/constants";
 
@@ -113,10 +114,10 @@ const INITIAL_VISIBLE_SKILLS = 8;
 
 const iconMap: Record<string, ReactNode> = {
     // PROGRAMMING LANGUAGES
-    python: <SiPython className="text-yellow-300" />,
-    typescript: <SiTypescript className="text-blue-500" />,
-    javascript: <SiJavascript className="text-yellow-400" />,
-    sql: <FaDatabase className="text-blue-400" />,
+    python: <SiPython className="text-amber-600" />,
+    typescript: <SiTypescript className="text-blue-600" />,
+    javascript: <SiJavascript className="text-amber-500" />,
+    sql: <FaDatabase className="text-blue-600" />,
 
     // FRONTEND
     "next.js16": <SiNextdotjs className="text-slate-950" />,
@@ -213,9 +214,9 @@ const iconMap: Record<string, ReactNode> = {
     playwright: <FaCodeBranch className="text-emerald-600" />,
     sse: <FaCodeBranch className="text-indigo-700" />,
     "socket.io": <SiSocketdotio className="text-slate-950" />,
-    bullmq: <FaCodeBranch className="text-red-300" />,
-    gmailapi: <SiGoogle className="text-red-400" />,
-    mermaid: <SiMermaid className="text-pink-300" />,
+    bullmq: <FaCodeBranch className="text-rose-600" />,
+    gmailapi: <SiGoogle className="text-red-500" />,
+    mermaid: <SiMermaid className="text-pink-600" />,
 
     // TOOLS
     ffmpeg: <FaServer className="text-slate-500" />,
@@ -283,27 +284,13 @@ export default function SkillsSection() {
     return (
         <SectionWrapper id="skills" variant="indigo">
 
-            {/* ================= HEADING ================= */}
-            <div className="text-center mb-10 sm:mb-16">
-                <motion.h2
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-slate-950 to-slate-500 bg-clip-text text-transparent"
-                >
-                    Skills & Expertise
-                </motion.h2>
-
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    viewport={{ once: true }}
-                    className="text-slate-500 mt-4 text-sm leading-relaxed sm:text-base max-w-lg mx-auto"
-                >
-                    Technologies and tools I use to build scalable systems
-                </motion.p>
-            </div>
+            <SectionHeader
+                eyebrow="Tech Stack"
+                icon={<FaLayerGroup size={12} />}
+                title="Skills & Expertise"
+                subtitle="Technologies and tools I use to build scalable production systems."
+                className="mb-10 sm:mb-14"
+            />
 
             <motion.div
                 initial={{ opacity: 0, y: 24 }}

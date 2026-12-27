@@ -73,9 +73,16 @@ export default function Navbar() {
                                 type="button"
                                 key={item.id}
                                 onClick={() => scrollTo(item.id)}
-                                className={`rounded-xl px-3 py-2 text-xs font-bold transition ${active === item.id ? "bg-slate-950 text-white shadow-md" : "text-slate-500 hover:bg-slate-100 hover:text-slate-950"}`}
+                                className={`relative rounded-xl px-3 py-2 text-xs font-bold transition ${active === item.id ? "text-white" : "text-slate-500 hover:bg-slate-100 hover:text-slate-950"}`}
                             >
-                                {item.label}
+                                {active === item.id && (
+                                    <motion.span
+                                        layoutId="active-nav-pill"
+                                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                                        className="absolute inset-0 rounded-xl bg-slate-950 shadow-md"
+                                    />
+                                )}
+                                <span className="relative z-10">{item.label}</span>
                             </button>
                         ))}
                     </nav>
@@ -114,7 +121,15 @@ export default function Navbar() {
                                     </button>
                                 ))}
                             </nav>
-                            <div className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-900/10 pt-4">
+                            <a
+                                href="/Samaksh_Rastogi_FlowCV_Resume_2026-12-27.pdf"
+                                download="Samaksh_Rastogi_Resume.pdf"
+                                onClick={() => setOpen(false)}
+                                className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-3 text-xs font-black text-white shadow-sm transition hover:bg-indigo-600"
+                            >
+                                <Download size={15} /> Download Resume
+                            </a>
+                            <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-900/10 pt-3">
                                 {profileActions.map((action) => (
                                     <a key={action.label} href={action.href} target={action.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-indigo-50 px-2 py-3 text-xs font-bold text-indigo-700">
                                         <action.icon size={15} /> {action.label}

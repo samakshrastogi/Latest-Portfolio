@@ -46,7 +46,7 @@ export default function ResumeSection() {
                     <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-black uppercase tracking-[0.18em] text-indigo-700">
                         <CheckCircle2 size={14} /> Recruiter-ready
                     </span>
-                    <h2 className="mt-4 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl">
+                    <h2 className="mt-4 bg-linear-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl">
                         A concise resume built around measurable engineering work
                     </h2>
                     <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">

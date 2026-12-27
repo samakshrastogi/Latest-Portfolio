@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import CursorGlow from "./components/CursorGlow";
 import ScrollProgress from "./components/ScrollProgress";
 import logo from "./assets/logo.png";
@@ -48,12 +49,10 @@ export default function App() {
     <div className="relative overflow-x-hidden text-slate-950">
       <Navbar />
 
-      <div className="fixed inset-0 -z-50 bg-gradient-to-br from-slate-50 via-white to-indigo-50" />
-      <div className="fixed inset-0 -z-40 bg-gradient-to-r from-cyan-300/15 via-transparent to-indigo-300/20" />
-      <div data-gsap-orb="left" className="fixed top-[-150px] left-[-150px] w-[500px] h-[500px] bg-cyan-300/25 rounded-full blur-[140px] -z-30" />
-      <div data-gsap-orb="right" className="fixed bottom-[-150px] right-[-100px] w-[500px] h-[500px] bg-indigo-300/25 rounded-full blur-[140px] -z-30" />
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-300/15 rounded-full blur-[160px] -z-30" />
-      <div className="fixed inset-0 -z-20 opacity-[0.35] bg-[linear-gradient(to_right,rgba(15,23,42,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.08)_1px,transparent_1px)] bg-[size:60px_60px]" />
+      <div className="fixed inset-0 -z-50 bg-linear-to-br from-slate-50 via-white to-indigo-50/80" />
+      <div data-gsap-orb="left" className="fixed top-[-160px] left-[-160px] h-[460px] w-[460px] rounded-full bg-cyan-300/20 blur-[120px] -z-30" />
+      <div data-gsap-orb="right" className="fixed bottom-[-160px] right-[-120px] h-[460px] w-[460px] rounded-full bg-indigo-300/20 blur-[120px] -z-30" />
+      <div className="fixed inset-0 -z-20 opacity-[0.3] bg-[linear-gradient(to_right,rgba(15,23,42,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.08)_1px,transparent_1px)] bg-[size:60px_60px]" />
 
       <ScrollProgress />
       <CursorGlow />
@@ -68,6 +67,8 @@ export default function App() {
         <ResumeSection />
         <ContactSection />
       </main>
+
+      <Footer />
     </div>
   );
 }

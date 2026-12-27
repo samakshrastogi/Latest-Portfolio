@@ -1,6 +1,8 @@
+import { useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
+import { Layers3 } from "lucide-react";
 import SectionWrapper from "../components/SectionWrapper";
-import type { ReactNode } from "react";
+import SectionHeader from "../components/SectionHeader";
 import {
     FaChartLine,
     FaCheck,
@@ -25,7 +27,28 @@ const stats = [
     { value: "20+", label: "Technologies", icon: <FaDatabase /> },
 ];
 
-const systemFlow = ["Client", "API", "Services", "Database", "Storage"];
+const systemFlow = [
+    {
+        name: "Client",
+        detail: "Next.js 16, React 19, TypeScript & Tailwind CSS responsive UIs with real-time state updates.",
+    },
+    {
+        name: "API",
+        detail: "RESTful APIs built with Django REST Framework (DRF), Next.js Route Handlers & Express.js.",
+    },
+    {
+        name: "Services",
+        detail: "Auth/RBAC, background workers (Celery/BullMQ), Google Gemini AI pipelines & FFmpeg processing.",
+    },
+    {
+        name: "Database",
+        detail: "MongoDB, PostgreSQL/SQLite & Redis for caching, sessions, rate limiting, and structured persistence.",
+    },
+    {
+        name: "Storage",
+        detail: "Cloudinary & S3-compatible object storage for generated Shorts, resumes, and media assets.",
+    },
+];
 
 const cards = [
     {
@@ -75,30 +98,17 @@ type SystemCardProps = {
 };
 
 export default function SystemsSection() {
+    const [activeNode, setActiveNode] = useState<string>(systemFlow[0].name);
+    const activeLayer = systemFlow.find((node) => node.name === activeNode) ?? systemFlow[0];
+
     return (
         <SectionWrapper id="systems" variant="indigo">
-            <div className="mb-10 text-center sm:mb-14">
-                <motion.h2
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    className="bg-gradient-to-r from-slate-950 to-slate-500 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl md:text-5xl"
-                >
-                    Systems & Impact
-                </motion.h2>
-
-                <motion.p
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 }}
-                    className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-500 sm:text-base"
-                >
-                    Practical backend architecture, APIs, and product systems shipped with measurable outcomes.
-                </motion.p>
-            </div>
+            <SectionHeader
+                eyebrow="Architecture"
+                icon={<Layers3 size={13} />}
+                title="Systems & Impact"
+                subtitle="Practical backend architecture, APIs, and product systems shipped with measurable outcomes."
+            />
 
             <motion.div
                 initial="hidden"
@@ -130,17 +140,34 @@ export default function SystemsSection() {
                 </h3>
 
                 <div className="mx-auto flex max-w-sm flex-wrap items-center justify-center gap-2 text-xs text-slate-600 sm:max-w-none sm:flex-nowrap sm:gap-3 sm:text-sm">
-                    {systemFlow.map((node, index) => (
-                        <div key={node} className="flex items-center gap-2">
-                            <div className="rounded-lg border border-slate-900/10 bg-slate-100 px-3 py-2 font-medium sm:min-w-24 sm:px-4">
-                                {node}
-                            </div>
+                    {systemFlow.map((node, index) => {
+                        const isActive = node.name === activeNode;
+                        return (
+                            <div key={node.name} className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveNode(node.name)}
+                                    onMouseEnter={() => setActiveNode(node.name)}
+                                    className={`rounded-xl border px-3 py-2 font-semibold transition sm:min-w-24 sm:px-4 ${
+                                        isActive
+                                            ? "border-indigo-500 bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
+                                            : "border-slate-900/10 bg-slate-100 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50"
+                                    }`}
+                                >
+                                    {node.name}
+                                </button>
 
-                            {index < systemFlow.length - 1 && (
-                                <FaArrowRight className="text-indigo-600/80" />
-                            )}
-                        </div>
-                    ))}
+                                {index < systemFlow.length - 1 && (
+                                    <FaArrowRight className="text-indigo-600/80" />
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
+
+                <div className="mt-4 rounded-xl border border-indigo-200/70 bg-indigo-50/70 px-4 py-3 text-center text-xs leading-relaxed text-slate-700 sm:text-sm">
+                    <span className="font-bold text-indigo-700">{activeLayer.name}: </span>
+                    {activeLayer.detail}
                 </div>
             </motion.div>
 

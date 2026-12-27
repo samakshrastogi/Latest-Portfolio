@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Award, Building2, Calendar, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import SectionWrapper from "../components/SectionWrapper";
+import SectionHeader from "../components/SectionHeader";
 import { certificates, type Certificate, type CertificateCategory } from "../lib/constants";
 
 type FilterOption = "All" | CertificateCategory;
@@ -80,31 +81,13 @@ export default function CertificatesSection() {
     return (
         <SectionWrapper id="certificates" variant="default">
             <div className="mb-8 text-center sm:mb-10">
-                <motion.span
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-indigo-700"
-                >
-                    <Award size={13} /> Credentials & Achievements
-                </motion.span>
-                <motion.h2
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="mt-3 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-3xl font-black text-transparent sm:text-4xl md:text-5xl"
-                >
-                    Certificates
-                </motion.h2>
-                <motion.p
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.06 }}
-                    className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-slate-600 sm:text-sm"
-                >
-                    Industrial training, hackathons, technical competitions, and campus leadership recognitions.
-                </motion.p>
+                <SectionHeader
+                    eyebrow="Credentials & Achievements"
+                    icon={<Award size={13} />}
+                    title="Certificates"
+                    subtitle="Industrial training, hackathons, technical competitions, and campus leadership recognitions."
+                    className="mb-0"
+                />
 
                 {/* Filter Tabs */}
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-2">

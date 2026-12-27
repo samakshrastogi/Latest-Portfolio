@@ -1,32 +1,25 @@
 import { motion } from "framer-motion";
 import MagneticButton from "../components/MagneticButton";
-import { Download } from "lucide-react";
+import { ChevronDown, Download } from "lucide-react";
 import { TypeAnimation } from "react-type-animation";
 import {
     SiReact,
-    SiNodedotjs,
     SiDjango,
     SiMongodb,
     SiPython,
     SiTypescript,
-    SiRedis,
     SiNextdotjs,
 } from "react-icons/si";
-import { FaBrain, FaCodeBranch, FaDatabase, FaServer, FaChartLine } from "react-icons/fa";
+import { FaServer, FaChartLine } from "react-icons/fa";
 import { TbBrain } from "react-icons/tb";
 
 const techStack = [
     { name: "Python", icon: <SiPython /> },
     { name: "Django / DRF", icon: <SiDjango /> },
-    { name: "Node.js", icon: <SiNodedotjs /> },
     { name: "TypeScript", icon: <SiTypescript /> },
     { name: "Next.js 16", icon: <SiNextdotjs /> },
     { name: "React", icon: <SiReact /> },
-    { name: "SQL", icon: <FaDatabase /> },
     { name: "MongoDB", icon: <SiMongodb /> },
-    { name: "Redis", icon: <SiRedis /> },
-    { name: "Google Gemini", icon: <FaBrain /> },
-    { name: "REST APIs", icon: <FaCodeBranch /> },
 ];
 
 export default function HeroSection() {
@@ -158,6 +151,14 @@ export default function HeroSection() {
                 </div>
             </div>
 
+            <a
+                href="#skills"
+                aria-label="Scroll to skills section"
+                className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 transition hover:text-indigo-600 lg:flex"
+            >
+                <span>Scroll</span>
+                <ChevronDown size={16} className="animate-bounce" />
+            </a>
         </section>
     );
 }
@@ -174,12 +175,12 @@ function ProfileImage() {
             <div className="pointer-events-none absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-cyan-300/30 via-indigo-300/25 to-fuchsia-300/25 blur-2xl" />
 
             {/* Floating Recruiter Badges (sm+) */}
-            <div className="hidden sm:flex absolute -left-5 top-8 z-20 items-center gap-2 rounded-2xl border border-slate-900/10 bg-white/95 px-3.5 py-2 text-xs font-extrabold text-slate-800 shadow-[0_14px_35px_rgba(15,23,42,0.12)] backdrop-blur-md">
+            <div className="hidden md:flex absolute -left-3 lg:-left-5 top-8 z-20 items-center gap-2 rounded-2xl border border-slate-900/10 bg-white/95 px-3.5 py-2 text-xs font-extrabold text-slate-800 shadow-[0_14px_35px_rgba(15,23,42,0.12)] backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-indigo-500" />
                 Ex-Nokia Intern
             </div>
 
-            <div className="hidden sm:flex absolute -right-4 top-20 z-20 items-center gap-2 rounded-2xl border border-indigo-200/80 bg-slate-950 px-3.5 py-2 text-xs font-bold text-white shadow-[0_14px_35px_rgba(15,23,42,0.2)]">
+            <div className="hidden md:flex absolute -right-2 lg:-right-4 top-20 z-20 items-center gap-2 rounded-2xl border border-indigo-200/80 bg-slate-950 px-3.5 py-2 text-xs font-bold text-white shadow-[0_14px_35px_rgba(15,23,42,0.2)]">
                 <span className="h-2 w-2 rounded-full bg-cyan-400" />
                 Python · Next.js
             </div>

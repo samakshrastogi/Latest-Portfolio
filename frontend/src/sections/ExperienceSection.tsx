@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { BriefcaseBusiness } from "lucide-react";
 import SectionWrapper from "../components/SectionWrapper";
+import SectionHeader from "../components/SectionHeader";
 import {
     FaBell,
     FaNetworkWired,
@@ -101,31 +104,24 @@ const experienceProjects = [
     },
 ];
 
+const INITIAL_TECH_VISIBLE = 8;
+
 export default function ExperienceSection() {
+    const [expandedTech, setExpandedTech] = useState<Record<string, boolean>>({});
+
+    const toggleTech = (title: string) => {
+        setExpandedTech((prev) => ({ ...prev, [title]: !prev[title] }));
+    };
+
     return (
         <SectionWrapper id="experience" variant="default">
-            <div className="mb-7 text-center sm:mb-14">
-                <motion.h2
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    className="bg-gradient-to-r from-slate-950 to-slate-500 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl md:text-5xl"
-                >
-                    Experience
-                </motion.h2>
-
-                <motion.p
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 }}
-                    className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-500 sm:mt-4 sm:text-base"
-                >
-                    Production engineering for internal tools used by real teams.
-                </motion.p>
-            </div>
+            <SectionHeader
+                eyebrow="Career"
+                icon={<BriefcaseBusiness size={13} />}
+                title="Experience"
+                subtitle="Production engineering for internal tools used by real teams."
+                className="mb-8 sm:mb-14"
+            />
 
             <motion.div
                 variants={fadeUp}
@@ -260,8 +256,11 @@ export default function ExperienceSection() {
                                             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
                                                 Tech used
                                             </p>
-                                            <div className="flex flex-wrap gap-1.5">
-                                                {project.tech.map((tech) => (
+                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                {(expandedTech[project.title]
+                                                    ? project.tech
+                                                    : project.tech.slice(0, INITIAL_TECH_VISIBLE)
+                                                ).map((tech) => (
                                                     <span
                                                         key={tech}
                                                         className="rounded border border-indigo-400/15 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700"
@@ -269,6 +268,17 @@ export default function ExperienceSection() {
                                                         {tech}
                                                     </span>
                                                 ))}
+                                                {project.tech.length > INITIAL_TECH_VISIBLE && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => toggleTech(project.title)}
+                                                        className="rounded border border-slate-900/10 bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                                                    >
+                                                        {expandedTech[project.title]
+                                                            ? "Show less"
+                                                            : `+${project.tech.length - INITIAL_TECH_VISIBLE} more`}
+                                                    </button>
+                                                )}
                                             </div>
                                         </div>
                                     </div>
