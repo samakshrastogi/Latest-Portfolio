@@ -6,7 +6,6 @@ import {
     Gamepad2,
     Globe,
     GraduationCap,
-    Layers3,
     ShieldCheck,
     Video,
 } from "lucide-react";
@@ -76,7 +75,7 @@ export default function ProjectsSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-700"
                 >
-                    <Layers3 size={12} /> Featured Platform
+                    <img src="/images/sk-hub-icon.png" alt="" className="h-3.5 w-3.5 object-contain" /> Featured Platform
                 </motion.span>
                 <motion.h2
                     initial={{ opacity: 0, y: 14 }}
