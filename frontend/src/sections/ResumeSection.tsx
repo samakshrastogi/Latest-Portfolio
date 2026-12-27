@@ -50,7 +50,7 @@ export default function ResumeSection() {
                         A concise resume built around measurable engineering work
                     </h2>
                     <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-                        The resume summarizes 11 months of production engineering at Nokia, the SK Hub SaaS platform (Shorts Studio, B2E Suite, Exam Prep Engine), and core backend systems without inflated claims or unnecessary visual noise.
+                        The resume summarizes 11 months of production engineering at Nokia, the SK Hub SaaS platform (Shorts Studio, Web Engine, Audit Engine, Games, Exam Prep Engine, Resume Engine), and core backend systems without inflated claims or unnecessary visual noise.
                     </p>
                     <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                         {strengths.map((strength) => (
@@ -61,10 +61,10 @@ export default function ResumeSection() {
                         ))}
                     </ul>
                     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                        <a href="/Samaksh_Rastogi_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-indigo-600">
+                        <a href="/Samaksh_Rastogi_FlowCV_Resume_2026-12-27.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-indigo-600">
                             <ExternalLink size={17} /> View resume
                         </a>
-                        <a href="/Samaksh_Rastogi_Resume.pdf" download="Samaksh_Rastogi_Resume.pdf" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-900/10 bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">
+                        <a href="/Samaksh_Rastogi_FlowCV_Resume_2026-12-27.pdf" download="Samaksh_Rastogi_Resume.pdf" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-900/10 bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">
                             <Download size={17} /> Download PDF
                         </a>
                     </div>

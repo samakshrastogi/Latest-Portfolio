@@ -115,7 +115,7 @@ export default function HeroSection() {
                         </MagneticButton>
 
                         <a
-                            href="/Samaksh_Rastogi_Resume.pdf"
+                            href="/Samaksh_Rastogi_FlowCV_Resume_2026-12-27.pdf"
                             download="Samaksh_Rastogi_Resume.pdf"
                             className="inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-900/10 bg-white px-3 py-3 text-center text-sm font-bold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 sm:flex-none sm:rounded-2xl sm:px-6 sm:py-4 sm:text-base"
                         >
@@ -189,8 +189,9 @@ function ProfileImage() {
                 <div className="overflow-hidden rounded-[2.15rem] bg-white/95 p-3 backdrop-blur-xl sm:p-4">
                     <div className="relative aspect-square w-full overflow-hidden rounded-[1.65rem] border border-slate-900/10 bg-slate-100">
                         <img
-                            src="images/profile.png"
+                            src="/images/profile.png"
                             alt="Samaksh Rastogi"
+                            fetchPriority="high"
                             className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
                         />
                         <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/95 px-3.5 py-1.5 text-[11px] font-black text-slate-800 shadow-lg backdrop-blur-md sm:text-xs">
