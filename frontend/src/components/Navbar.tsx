@@ -99,7 +99,7 @@ export default function Navbar() {
                                     <motion.span
                                         layoutId="active-nav-pill"
                                         transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                                        className="season-primary-bg absolute inset-0 rounded-lg shadow-xs"
+                                        className="absolute inset-0 rounded-lg bg-slate-950 shadow-xs"
                                     />
                                 )}
                                 <span className="relative z-10">{item.label}</span>
@@ -111,7 +111,7 @@ export default function Navbar() {
                         <a
                             href="/Samaksh_Rastogi_Resume.pdf"
                             download="Samaksh_Rastogi_Resume.pdf"
-                            className="season-btn-bg hidden items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black text-white shadow-xs transition hover:brightness-110 md:inline-flex"
+                            className="hidden items-center gap-1.5 rounded-xl bg-slate-950 px-3.5 py-2 text-xs font-black text-white shadow-xs transition hover:bg-indigo-600 md:inline-flex"
                         >
                             <Download size={14} /> Resume
                         </a>
@@ -207,7 +207,7 @@ export default function Navbar() {
                         exit={{ opacity: 0, scale: 0.85, y: 8 }}
                         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                         aria-label="Scroll to top"
-                        className="season-primary-bg fixed bottom-5 right-5 z-40 grid h-10 w-10 place-items-center rounded-full border border-white/25 text-white shadow-lg transition hover:brightness-110"
+                        className="fixed bottom-5 right-5 z-40 grid h-10 w-10 place-items-center rounded-full border border-slate-900/10 bg-slate-950 text-white shadow-lg transition hover:bg-indigo-600"
                     >
                         <ArrowUp size={17} />
                     </motion.button>

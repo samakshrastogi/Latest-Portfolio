@@ -147,7 +147,7 @@ export default function ContactSection() {
 
                         <a
                             href={`mailto:${EMAIL}`}
-                            className="season-btn-bg mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black text-white shadow-md transition hover:brightness-110"
+                            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-indigo-600 to-violet-600 px-5 py-3 text-sm font-black text-white shadow-md shadow-indigo-500/20 transition hover:brightness-110"
                         >
                             <Mail size={16} /> Send Email
                         </a>

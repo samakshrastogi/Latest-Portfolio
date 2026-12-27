@@ -76,7 +76,7 @@ export default function Footer() {
                         type="button"
                         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                         aria-label="Scroll to top"
-                        className="season-primary-bg ml-1 inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-[11px] font-bold text-white transition hover:brightness-110"
+                        className="ml-1 inline-flex h-8 items-center gap-1 rounded-lg bg-slate-950 px-2.5 text-[11px] font-bold text-white transition hover:bg-indigo-600"
                     >
                         <ArrowUp size={13} /> Top
                     </button>

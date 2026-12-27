@@ -41,7 +41,7 @@ export default function HeroSection() {
                     <motion.p
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="season-primary-text mb-2 text-[11px] font-black uppercase tracking-[0.22em] sm:text-xs"
+                        className="mb-2 text-[11px] font-black uppercase tracking-[0.22em] text-indigo-700 sm:text-xs"
                     >
                         Software Engineer · Ex-Nokia Intern
                     </motion.p>
@@ -49,7 +49,7 @@ export default function HeroSection() {
                     <motion.h1
                         initial={{ opacity: 0, y: 32 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="season-heading-text bg-clip-text pb-1.5 text-4xl font-black leading-[1.08] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl"
+                        className="bg-linear-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text pb-1.5 text-4xl font-black leading-[1.08] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl"
                     >
                         Samaksh Rastogi
                     </motion.h1>
@@ -58,7 +58,7 @@ export default function HeroSection() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.25 }}
-                        className="season-primary-text mt-3 min-h-[2.4rem] text-xl font-semibold sm:min-h-[2.75rem] sm:text-2xl md:text-3xl"
+                        className="mt-3 min-h-[2.4rem] text-xl font-semibold text-indigo-600 sm:min-h-[2.75rem] sm:text-2xl md:text-3xl"
                     >
                         <TypeAnimation
                             sequence={[
@@ -100,7 +100,7 @@ export default function HeroSection() {
                         <MagneticButton className="w-full sm:w-auto">
                             <button
                                 onClick={scrollToProjects}
-                                className="season-btn-bg w-full whitespace-nowrap rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:scale-[1.02] hover:brightness-110 sm:px-7 sm:py-3.5 sm:text-base"
+                                className="w-full whitespace-nowrap rounded-xl bg-linear-to-r from-indigo-600 to-fuchsia-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:scale-[1.02] sm:px-7 sm:py-3.5 sm:text-base"
                             >
                                 Explore My Work
                             </button>
