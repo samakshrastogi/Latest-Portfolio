@@ -69,20 +69,13 @@ export default function ProjectsSection() {
     return (
         <SectionWrapper id="projects" variant="purple">
             {/* COMPACT SECTION HEADER */}
-            <div className="mb-4 text-center sm:mb-6">
-                <motion.span
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-700"
-                >
-                    <img src="/images/sk-hub-icon.png" alt="" className="h-3.5 w-3.5 object-contain" /> Featured Platform
-                </motion.span>
+            <div className="mb-3 text-center sm:mb-4">
                 <motion.h2
                     initial={{ opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    className="mt-2 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-2xl font-black text-transparent sm:text-4xl md:text-5xl"
+                    className="bg-linear-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-2xl font-black text-transparent sm:text-3xl md:text-4xl"
                 >
-                    SK Hub — AI-Powered Full-Stack SaaS Platform
+                    Projects
                 </motion.h2>
                 <motion.p
                     initial={{ opacity: 0, y: 10 }}
@@ -97,65 +90,53 @@ export default function ProjectsSection() {
             {featured && <FeaturedProject project={featured} />}
 
             {secondary.length > 0 && (
-                <div className="mt-5 grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+                <div className="mt-3 grid w-full items-stretch gap-2.5 md:grid-cols-2 lg:grid-cols-3">
                     {secondary.map((project, idx) => {
                         const style = SERVICE_STYLE[project.id] || SERVICE_STYLE["resume-engine"];
                         const Icon = style.icon;
-                        const visibleTech = project.tech.slice(0, 4);
+                        const visibleTech = project.tech.slice(0, 3);
                         const extraTechCount = Math.max(0, project.tech.length - visibleTech.length);
                         return (
                             <motion.article
                                 key={project.id}
-                                initial={{ opacity: 0, y: 18 }}
+                                initial={{ opacity: 0, y: 14 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ delay: idx * 0.05 }}
-                                className={`gsap-card flex flex-col justify-between rounded-2xl border border-slate-900/10 bg-white/90 p-4 shadow-md backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 sm:p-5 ${style.border}`}
+                                transition={{ delay: idx * 0.04 }}
+                                className={`flex flex-col justify-between rounded-xl border border-slate-900/10 bg-white p-3.5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${style.border}`}
                             >
                                 <div>
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${style.badge}`}>
-                                            <Icon size={17} />
-                                        </span>
-                                        <span className="rounded-full border border-slate-900/10 bg-slate-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600 truncate">
+                                        <div className="flex min-w-0 items-center gap-2.5">
+                                            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${style.badge}`}>
+                                                <Icon size={15} />
+                                            </span>
+                                            <h3 className="truncate text-base font-black tracking-tight text-slate-950">
+                                                {project.title}
+                                            </h3>
+                                        </div>
+                                        <span className="hidden shrink-0 rounded-full border border-slate-900/10 bg-slate-50 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-slate-500 xl:inline-block">
                                             {project.category}
                                         </span>
                                     </div>
 
-                                    <h3 className="mt-3 text-lg font-black tracking-tight text-slate-950 sm:text-xl">
-                                        {project.title}
-                                    </h3>
-                                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600 line-clamp-3 min-h-[3.6rem]">
+                                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600">
                                         {project.description}
                                     </p>
-
-                                    {project.highlights && project.highlights.length > 0 && (
-                                        <ul className="mt-3 space-y-1.5">
-                                            {project.highlights.slice(0, 2).map((item) => (
-                                                <li
-                                                    key={item}
-                                                    className="flex items-start gap-2 text-[11px] leading-snug text-slate-700"
-                                                >
-                                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" />
-                                                    <span>{item}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
                                 </div>
 
-                                <div className="mt-4 space-y-3 border-t border-slate-900/10 pt-3">
+                                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-900/5 pt-2.5">
                                     <div className="flex flex-wrap gap-1">
                                         {visibleTech.map((technology) => (
                                             <span
                                                 key={technology}
-                                                className="rounded border border-slate-900/10 bg-white px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-600"
+                                                className="rounded border border-slate-900/10 bg-slate-50 px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-600"
                                             >
                                                 {technology}
                                             </span>
                                         ))}
                                         {extraTechCount > 0 && (
-                                            <span className="rounded border border-slate-900/10 bg-slate-50 px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-500">
+                                            <span className="rounded border border-slate-900/10 bg-slate-50 px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-400">
                                                 +{extraTechCount}
                                             </span>
                                         )}
@@ -165,9 +146,9 @@ export default function ProjectsSection() {
                                             href={project.live}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-900/10 bg-slate-950 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 ${style.button}`}
+                                            className={`inline-flex shrink-0 items-center justify-center gap-1 rounded-lg bg-slate-950 px-3 py-1.5 text-[11px] font-bold text-white transition ${style.button}`}
                                         >
-                                            View Live <ArrowUpRight size={13} />
+                                            View Live <ArrowUpRight size={12} />
                                         </a>
                                     )}
                                 </div>
@@ -191,9 +172,9 @@ function FeaturedProject({ project }: { project: Project }) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="group relative w-full overflow-hidden rounded-2xl border border-slate-900/10 bg-white p-3 sm:p-5 shadow-lg"
+            className="group relative w-full overflow-hidden rounded-2xl border border-slate-900/10 bg-white p-3 sm:p-4 shadow-sm"
         >
-            <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-4 sm:gap-6 items-center">
+            <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-3.5 sm:gap-5 items-center">
                 {/* LEFT: CRISP STATIC PREVIEW / SELECTED ENGINE / OPT-IN LIVE IFRAME */}
                 <div className="flex min-w-0 flex-col justify-center">
                     <ProjectVisual
@@ -208,9 +189,6 @@ function FeaturedProject({ project }: { project: Project }) {
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">
                             {project.date}
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-700">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> Active Platform
                         </span>
                     </div>
 
@@ -229,7 +207,7 @@ function FeaturedProject({ project }: { project: Project }) {
                     <div className="mt-3 space-y-1.5">
                         <div className="flex items-center justify-between">
                             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                                Core Workspaces &amp; Engines ({workspaces.length}) — click to inspect
+                                Core Workspaces &amp; Engines ({workspaces.length})
                             </span>
                             {activeWorkspace && (
                                 <button
@@ -241,7 +219,7 @@ function FeaturedProject({ project }: { project: Project }) {
                                 </button>
                             )}
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                             {workspaces.map((ws, idx) => {
                                 const style = getWorkspaceStyle(ws.title);
                                 const Icon = style.icon;
@@ -253,7 +231,7 @@ function FeaturedProject({ project }: { project: Project }) {
                                         onClick={() =>
                                             setActiveWorkspaceIndex(isSelected ? null : idx)
                                         }
-                                        className={`flex items-start gap-2 rounded-xl border p-2 text-left transition ${
+                                        className={`flex items-start gap-2 rounded-lg border p-1.5 text-left transition ${
                                             isSelected
                                                 ? "border-indigo-400 bg-indigo-50/90 shadow-sm ring-1 ring-indigo-300/60"
                                                 : "border-slate-900/5 bg-slate-50/80 hover:border-indigo-200 hover:bg-white"
@@ -274,31 +252,29 @@ function FeaturedProject({ project }: { project: Project }) {
                         </div>
                     </div>
 
-                    {/* TECH STACK PILLS */}
-                    <div className="mt-3 flex flex-wrap gap-1">
-                        {project.tech.map((technology) => (
-                            <span
-                                key={technology}
-                                className="rounded border border-slate-900/10 bg-white px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-600"
-                            >
-                                {technology}
-                            </span>
-                        ))}
-                    </div>
-
-                    {/* ACTION BUTTON */}
-                    {project.live && (
-                        <div className="mt-3 flex items-center gap-2">
+                    {/* TECH STACK PILLS + VISIT BUTTON ON ONE COMPACT ROW */}
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap gap-1">
+                            {project.tech.slice(0, 5).map((technology) => (
+                                <span
+                                    key={technology}
+                                    className="rounded border border-slate-900/10 bg-white px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-600"
+                                >
+                                    {technology}
+                                </span>
+                            ))}
+                        </div>
+                        {project.live && (
                             <a
                                 href={project.live}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-600"
+                                className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg bg-slate-950 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-600"
                             >
-                                Visit SK Hub <ArrowUpRight size={14} />
+                                Visit SK Hub <ArrowUpRight size={13} />
                             </a>
-                        </div>
-                    )}
+                        )}
+                    </div>
                 </div>
             </div>
         </motion.article>
@@ -314,13 +290,11 @@ function ProjectVisual({
     activeWorkspace: NonNullable<Project["workspaces"]>[number] | null;
     onClearWorkspace: () => void;
 }) {
-    const [showLiveIframe, setShowLiveIframe] = useState(false);
     const [iframeLoaded, setIframeLoaded] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
     const [scale, setScale] = useState(0);
 
     useEffect(() => {
-        if (!showLiveIframe) return;
         const el = containerRef.current;
         if (!el) return;
 
@@ -333,7 +307,7 @@ function ProjectVisual({
         const observer = new ResizeObserver(updateScale);
         observer.observe(el);
         return () => observer.disconnect();
-    }, [showLiveIframe]);
+    }, []);
 
     const activeStyle = activeWorkspace ? getWorkspaceStyle(activeWorkspace.title) : null;
     const ActiveIcon = activeStyle?.icon;
@@ -351,35 +325,21 @@ function ProjectVisual({
                             {activeWorkspace ? `sk-hub.in · ${activeWorkspace.title}` : "sk-hub.in"}
                         </span>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                        {project.live && !activeWorkspace && (
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setShowLiveIframe((prev) => !prev);
-                                    setIframeLoaded(false);
-                                }}
-                                className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-200 transition hover:bg-indigo-500 hover:text-white"
-                            >
-                                {showLiveIframe ? "Static View" : "Live Preview"}
-                            </button>
-                        )}
-                        {project.live && (
-                            <a
-                                href={project.live}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex shrink-0 items-center gap-1 rounded-md bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white transition hover:bg-indigo-500"
-                            >
-                                Open <ArrowUpRight size={11} />
-                            </a>
-                        )}
-                    </div>
+                    {project.live && (
+                        <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex shrink-0 items-center gap-1 rounded-md bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white transition hover:bg-indigo-500"
+                        >
+                            Open <ArrowUpRight size={11} />
+                        </a>
+                    )}
                 </div>
 
                 <div
                     ref={containerRef}
-                    className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950"
+                    className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950"
                 >
                     {activeWorkspace && activeStyle && ActiveIcon ? (
                         <div className="flex h-full flex-col justify-between bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 p-5 text-white sm:p-6">
@@ -393,7 +353,7 @@ function ProjectVisual({
                                         onClick={onClearWorkspace}
                                         className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-bold text-slate-200 hover:bg-white/15"
                                     >
-                                        Back to Preview
+                                        Back to Live
                                     </button>
                                 </div>
                                 <h4 className="mt-4 text-xl font-black tracking-tight sm:text-2xl">
@@ -417,14 +377,14 @@ function ProjectVisual({
                                 </a>
                             </div>
                         </div>
-                    ) : showLiveIframe && project.live ? (
+                    ) : (
                         <>
                             {!iframeLoaded && (
                                 <div className="absolute inset-0 flex items-center justify-center bg-slate-950 text-xs font-medium text-slate-400">
                                     Loading live preview...
                                 </div>
                             )}
-                            {scale > 0 && (
+                            {project.live && scale > 0 && (
                                 <iframe
                                     src={project.live}
                                     title="SK Hub Live Desktop Preview"
@@ -441,29 +401,6 @@ function ProjectVisual({
                                 />
                             )}
                         </>
-                    ) : (
-                        <div className="relative h-full w-full">
-                            <img
-                                src="/images/sk-control-preview.png"
-                                alt="SK Hub Platform Dashboard Preview"
-                                className="h-full w-full object-cover object-top"
-                            />
-                            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-linear-to-t from-slate-950/90 via-slate-950/55 to-transparent p-3 pt-10">
-                                <div className="flex items-center gap-2">
-                                    <img src="/images/sk-hub-icon.png" alt="" className="h-6 w-6 rounded-md bg-white p-0.5 object-contain" />
-                                    <span className="text-[11px] font-bold text-white">
-                                        6 Integrated AI Engines · Live on sk-hub.in
-                                    </span>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() => setShowLiveIframe(true)}
-                                    className="rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-black text-slate-950 shadow-sm transition hover:bg-cyan-300"
-                                >
-                                    Load Live
-                                </button>
-                            </div>
-                        </div>
                     )}
                 </div>
             </div>

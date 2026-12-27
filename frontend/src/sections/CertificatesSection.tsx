@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, Building2, Calendar, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { Award, Building2, Calendar, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import SectionWrapper from "../components/SectionWrapper";
 import SectionHeader from "../components/SectionHeader";
 import { certificates, type Certificate, type CertificateCategory } from "../lib/constants";
@@ -16,10 +16,18 @@ const filters: FilterOption[] = [
     "Leadership & Events",
 ];
 
-const INITIAL_VISIBLE = 6;
+const INITIAL_VISIBLE = 10;
+
+const FEATURED_IDS = [
+    "aws-academy-cloud-foundations",
+    "nptel-machine-learning",
+    "cisco-cybersecurity-essentials",
+    "nokia-intro-ai",
+];
 
 export default function CertificatesSection() {
     const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
+    const [searchQuery, setSearchQuery] = useState("");
     const [showAll, setShowAll] = useState(false);
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
@@ -27,13 +35,23 @@ export default function CertificatesSection() {
         b.issuedAt.localeCompare(a.issuedAt)
     );
 
-    const filteredCertificates =
-        activeFilter === "All"
-            ? sortedCertificates
-            : sortedCertificates.filter((cert) => cert.category === activeFilter);
+    const featuredCertificates = sortedCertificates
+        .filter((cert) => FEATURED_IDS.some((key) => cert.image.includes(key)))
+        .slice(0, 4);
+
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const filteredCertificates = sortedCertificates.filter((cert) => {
+        const matchesCat = activeFilter === "All" || cert.category === activeFilter;
+        const matchesSearch =
+            !normalizedQuery ||
+            cert.title.toLowerCase().includes(normalizedQuery) ||
+            cert.issuer.toLowerCase().includes(normalizedQuery) ||
+            cert.category.toLowerCase().includes(normalizedQuery);
+        return matchesCat && matchesSearch;
+    });
 
     const visibleCertificates =
-        activeFilter === "All" && !showAll
+        activeFilter === "All" && !normalizedQuery && !showAll
             ? filteredCertificates.slice(0, INITIAL_VISIBLE)
             : filteredCertificates;
 
@@ -80,111 +98,140 @@ export default function CertificatesSection() {
 
     return (
         <SectionWrapper id="certificates" variant="default">
-            <div className="mb-8 text-center sm:mb-10">
+            <div className="mb-4 text-center sm:mb-5">
                 <SectionHeader
                     eyebrow="Credentials & Achievements"
-                    icon={<Award size={13} />}
+                    icon={<Award size={12} />}
                     title="Certificates"
                     subtitle="Industrial training, hackathons, technical competitions, and campus leadership recognitions."
                     className="mb-0"
                 />
 
-                {/* Filter Tabs */}
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                    {filters.map((filter) => {
-                        const isActive = activeFilter === filter;
-                        const count = getCategoryCount(filter);
-                        return (
-                            <button
-                                key={filter}
-                                type="button"
-                                onClick={() => handleFilterChange(filter)}
-                                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                                    isActive
-                                        ? "bg-slate-950 text-white shadow-md"
-                                        : "border border-slate-900/10 bg-white/85 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
-                                }`}
-                            >
-                                <span>{filter}</span>
-                                <span
-                                    className={`rounded-full px-1.5 py-0.2 text-[10px] ${
+                {/* Featured Top 4 Industry Credentials */}
+                {featuredCertificates.length > 0 && (
+                    <div className="mt-4 grid grid-cols-1 gap-2 text-left sm:grid-cols-2 lg:grid-cols-4">
+                        {featuredCertificates.map((cert) => {
+                            const targetIdx = filteredCertificates.findIndex((c) => c.id === cert.id);
+                            return (
+                                <button
+                                    type="button"
+                                    key={`feat-${cert.id}`}
+                                    onClick={() => {
+                                        if (targetIdx >= 0) setSelectedIndex(targetIdx);
+                                    }}
+                                    className="flex items-center gap-2.5 rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-2 text-left transition hover:-translate-y-0.5 hover:border-indigo-400 hover:bg-white hover:shadow-sm"
+                                >
+                                    <img
+                                        src={cert.image}
+                                        alt={cert.title}
+                                        className="h-10 w-14 shrink-0 rounded-md border border-slate-900/10 bg-white object-contain p-0.5"
+                                    />
+                                    <div className="min-w-0 flex-1">
+                                        <p className="truncate text-xs font-black text-slate-950">{cert.title}</p>
+                                        <p className="truncate text-[10px] font-medium text-slate-500">{cert.issuer}</p>
+                                    </div>
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
+
+                {/* Filter Tabs + Quick Search */}
+                <div className="mt-3.5 flex flex-col items-center justify-between gap-2.5 lg:flex-row">
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                        {filters.map((filter) => {
+                            const isActive = activeFilter === filter;
+                            const count = getCategoryCount(filter);
+                            return (
+                                <button
+                                    key={filter}
+                                    type="button"
+                                    onClick={() => handleFilterChange(filter)}
+                                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                                         isActive
-                                            ? "bg-white/20 text-white"
-                                            : "bg-slate-100 text-slate-500"
+                                            ? "bg-slate-950 text-white shadow-sm"
+                                            : "border border-slate-900/10 bg-white/85 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
                                     }`}
                                 >
-                                    {count}
-                                </span>
+                                    <span>{filter}</span>
+                                    <span
+                                        className={`rounded-full px-1.5 text-[10px] ${
+                                            isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                                        }`}
+                                    >
+                                        {count}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    <div className="relative w-full lg:w-64">
+                        <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Search issuer or title…"
+                            aria-label="Search certificates"
+                            className="w-full rounded-full border border-slate-900/10 bg-white py-1.5 pl-9 pr-8 text-xs font-medium text-slate-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+                        />
+                        {searchQuery && (
+                            <button
+                                type="button"
+                                onClick={() => setSearchQuery("")}
+                                aria-label="Clear certificate search"
+                                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                            >
+                                <X size={12} />
                             </button>
-                        );
-                    })}
+                        )}
+                    </div>
                 </div>
             </div>
 
-            {/* Certificates Masonry Grid (Portrait cards in portrait format, Landscape in landscape format) */}
-            <div className="columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
-                {visibleCertificates.map((cert, index) => {
-                    const isPortrait = cert.orientation === "portrait";
-                    return (
+            {/* Equal-Row 5-Column Certificates Grid */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+                {visibleCertificates.map((cert, index) => (
                     <motion.article
                         key={cert.id}
-                        layout
-                        initial={{ opacity: 0, y: 18 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.1 }}
-                        whileHover={{ y: -4 }}
+                        whileHover={{ y: -2 }}
                         onClick={() => setSelectedIndex(index)}
-                        className="gsap-card group break-inside-avoid flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-900/10 bg-white/90 shadow-sm transition-all duration-300 hover:border-indigo-300 hover:shadow-[0_18px_50px_rgba(79,70,229,0.12)]"
+                        className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-900/10 bg-white shadow-xs transition hover:border-indigo-300 hover:shadow-md"
                     >
-                        {/* Framed Certificate Preview */}
-                        <div className="relative bg-gradient-to-br from-slate-100 via-slate-50 to-indigo-50/40 p-2.5 pb-0">
-                            <div
-                                className={`relative w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-900/10 bg-white shadow-inner ${
-                                    isPortrait ? "aspect-[3/4]" : "aspect-[16/11]"
-                                }`}
-                            >
+                        <div className="relative bg-slate-50/80 p-1.5 pb-0">
+                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-lg border border-b-0 border-slate-900/10 bg-white">
                                 <img
                                     src={cert.image}
                                     alt={cert.title}
                                     loading="lazy"
-                                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+                                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
                                 />
-                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                                {cert.badge && (
-                                    <span className="absolute left-2.5 top-2.5 rounded-full border border-white/30 bg-slate-950/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                                        {cert.badge}
-                                    </span>
-                                )}
-                                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-900 opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
-                                    <Expand size={12} /> Inspect
-                                </span>
                             </div>
                         </div>
 
-                        <div className="flex flex-1 flex-col border-t border-slate-900/5 p-4">
-                            <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
-                                <span className="truncate text-indigo-700">{cert.category}</span>
-                                <span className="inline-flex shrink-0 items-center gap-1 text-slate-400">
-                                    <Calendar size={10} /> {cert.date}
-                                </span>
-                            </div>
-                            <h3 className="mt-1.5 text-sm font-black leading-snug text-slate-950 transition-colors group-hover:text-indigo-700 sm:text-base">
+                        <div className="flex flex-1 flex-col justify-between border-t border-slate-900/5 p-2.5">
+                            <h3 className="line-clamp-2 text-[11.5px] font-black leading-snug text-slate-950 transition-colors group-hover:text-indigo-700">
                                 {cert.title}
                             </h3>
-                            <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                                <Building2 size={12} className="shrink-0 text-slate-400" />
-                                <span className="truncate">{cert.issuer}</span>
-                            </p>
-                            <p className="mt-2 line-clamp-2 text-[11px] leading-relaxed text-slate-600">
-                                {cert.description}
-                            </p>
+                            <div className="mt-1.5 flex items-center justify-between gap-2 text-[9.5px] text-slate-500">
+                                <span className="flex min-w-0 items-center gap-1 font-medium">
+                                    <Building2 size={10} className="shrink-0 text-slate-400" />
+                                    <span className="truncate">{cert.issuer}</span>
+                                </span>
+                                <span className="inline-flex shrink-0 items-center gap-1 font-bold text-slate-400">
+                                    <Calendar size={9} /> {cert.date}
+                                </span>
+                            </div>
                         </div>
                     </motion.article>
-                    );
-                })}
+                ))}
             </div>
 
-            {activeFilter === "All" && filteredCertificates.length > INITIAL_VISIBLE && (
+            {activeFilter === "All" && !normalizedQuery && filteredCertificates.length > INITIAL_VISIBLE && (
                 <div className="mt-8 text-center">
                     <button
                         type="button"

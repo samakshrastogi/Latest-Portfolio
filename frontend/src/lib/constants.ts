@@ -79,18 +79,25 @@ export const skills: SkillGroup[] = [
         position: 4,
     },
     {
-        id: "engineering-automation",
-        category: "Engineering & Automation",
+        id: "ai-automation",
+        category: "AI & Automation",
         items: [
             "Workflow Automation",
             "Background Job Processing",
             "Data Processing",
-            "JWT Authentication",
-            "Role-Based Access Control (RBAC)",
-            "Google OAuth",
             "Google Gemini",
         ],
         position: 5,
+    },
+    {
+        id: "auth-security",
+        category: "Authentication & Security",
+        items: [
+            "JWT Authentication",
+            "Role-Based Access Control (RBAC)",
+            "Google OAuth",
+        ],
+        position: 6,
     },
     {
         id: "development-tools",
@@ -100,7 +107,7 @@ export const skills: SkillGroup[] = [
             "GitHub",
             "Postman",
         ],
-        position: 6,
+        position: 7,
     },
 ];
 
@@ -150,9 +157,9 @@ export const projects: Project[] = [
             },
             {
                 title: "Games",
-                subtitle: "Couple Games, Chess & Ludo",
+                subtitle: "Couple Games & Chess",
                 description:
-                    "Play 9 live-synced Couple Games alongside Chess and Ludo using one unified invite room across phones, tablets, and desktop.",
+                    "Play 9 live-synced Couple Games alongside Chess using one unified invite room across phones, tablets, and desktop.",
                 tags: ["Live Sync", "AI Chess Bot", "Unified Room"],
             },
             {
@@ -240,11 +247,11 @@ export const projects: Project[] = [
         title: "Games",
         category: "Realtime Multiplayer Hub",
         description:
-            "Created a unified multiplayer games hub combining 9 live-synced Couple Games, Chess with AI bot difficulty tiers and online matchmaking, and 2–4 player Ludo connected through a single shareable room link.",
+            "Created a unified multiplayer games hub combining 9 live-synced Couple Games and Chess with AI bot difficulty tiers and online matchmaking connected through a single shareable room link.",
         date: "2026",
         tech: ["Next.js 16", "TypeScript", "MongoDB", "Realtime Sync", "Chess Engine"],
         highlights: [
-            "Single unified invite room supporting 2–4 players across Couple Games, Chess, and Ludo",
+            "Single unified invite room supporting 2–4 players across Couple Games and Chess",
             "9 multilingual interactive games (EN, Hindi, Hinglish) plus AI Chess bot and puzzles",
         ],
         live: "https://sk-hub.in/games",

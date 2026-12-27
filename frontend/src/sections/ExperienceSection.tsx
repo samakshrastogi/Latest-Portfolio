@@ -136,7 +136,7 @@ export default function ExperienceSection() {
                 icon={<BriefcaseBusiness size={13} />}
                 title="Experience"
                 subtitle="Production engineering for internal tools used by real teams."
-                className="mb-6 sm:mb-8"
+                className="mb-4 sm:mb-5"
             />
 
             <motion.div
@@ -144,13 +144,17 @@ export default function ExperienceSection() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="relative w-full overflow-hidden rounded-2xl border border-indigo-200/80 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6 md:p-7"
+                className="relative w-full overflow-hidden rounded-2xl border border-indigo-200/80 bg-white p-3.5 shadow-sm sm:p-5"
             >
-                {/* TOP COMPANY HEADER WITH NOKIA MONOGRAM */}
-                <div className="flex flex-col gap-4 border-b border-slate-900/10 pb-5 lg:flex-row lg:items-center lg:justify-between">
+                {/* TOP COMPANY HEADER WITH NOKIA LOGO */}
+                <div className="flex flex-col gap-3 border-b border-slate-900/10 pb-3.5 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex items-start gap-3.5 sm:items-center">
-                        <div className="flex h-12 shrink-0 items-center justify-center rounded-xl bg-[#124191] px-3.5 text-sm font-black tracking-[0.18em] text-white shadow-md sm:h-14 sm:px-4">
-                            NOKIA
+                        <div className="flex h-12 shrink-0 items-center justify-center rounded-xl border border-blue-200/80 bg-white px-3.5 shadow-xs sm:h-14 sm:px-4">
+                            <img
+                                src="/images/nokia-logo.png"
+                                alt="Nokia"
+                                className="h-7 w-auto object-contain sm:h-8"
+                            />
                         </div>
                         <div className="min-w-0">
                             <h3 className="text-base font-black leading-snug text-slate-950 sm:text-xl">
@@ -162,9 +166,6 @@ export default function ExperienceSection() {
                             <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
                                 <span className="rounded-full border border-slate-900/10 bg-slate-50 px-2.5 py-0.5 text-slate-600">
                                     08/2025 – 06/2026 (11 Months)
-                                </span>
-                                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-emerald-700">
-                                    Enterprise Platforms
                                 </span>
                             </div>
                         </div>
@@ -189,12 +190,11 @@ export default function ExperienceSection() {
                 </div>
 
                 {/* HORIZONTAL DURATION TIMELINE BAR */}
-                <div className="mt-4">
-                    <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="mt-3">
+                    <div className="mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
                         <span>Project Timeline (Nov 2025 → Jun 2026)</span>
-                        <span>Click any segment to inspect</span>
                     </div>
-                    <div className="flex h-2.5 w-full gap-1 overflow-hidden rounded-full bg-slate-100 p-0.5">
+                    <div className="flex h-2 w-full gap-1 overflow-hidden rounded-full bg-slate-100 p-0.5">
                         {experienceProjects.map((p, idx) => (
                             <button
                                 type="button"
@@ -211,7 +211,7 @@ export default function ExperienceSection() {
                 </div>
 
                 {/* INTERACTIVE 3-TAB PROJECT SWITCHER */}
-                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                     {experienceProjects.map((p, idx) => {
                         const isSelected = activeIdx === idx;
                         return (
@@ -219,7 +219,7 @@ export default function ExperienceSection() {
                                 type="button"
                                 key={p.title}
                                 onClick={() => handleSelectProject(idx)}
-                                className={`flex items-center gap-3 rounded-xl border p-3 text-left transition ${
+                                className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition ${
                                     isSelected
                                         ? "border-indigo-400 bg-indigo-50/80 shadow-xs ring-1 ring-indigo-200"
                                         : "border-slate-900/10 bg-slate-50/70 hover:border-indigo-200 hover:bg-white"
@@ -260,49 +260,30 @@ export default function ExperienceSection() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.18 }}
-                        className="mt-4 rounded-2xl border border-slate-900/10 bg-slate-50/60 p-4 sm:p-5"
+                        className="mt-3 rounded-xl border border-slate-900/10 bg-slate-50/60 p-3.5 sm:p-4"
                     >
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                            <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-700">
-                                    Project {active.phase} · {active.date}
-                                </p>
-                                <h4 className="mt-0.5 text-lg font-black text-slate-950 sm:text-xl">
-                                    {active.title} — {active.subtitle}
-                                </h4>
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                                {active.tags.map((tag) => (
-                                    <span
-                                        key={tag}
-                                        className="rounded-md border border-slate-900/10 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-700"
-                                    >
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
+                        <div>
+                            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-700">
+                                Project {active.phase} · {active.date}
+                            </p>
+                            <h4 className="mt-0.5 text-base font-black text-slate-950 sm:text-lg">
+                                {active.title} — {active.subtitle}
+                            </h4>
                         </div>
 
-                        <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                            {active.summary}
-                        </p>
-
-                        <ul className="mt-3 space-y-1.5">
+                        <ul className="mt-2 space-y-1">
                             {active.bullets.map((bullet) => (
                                 <li
                                     key={bullet}
-                                    className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 sm:text-[13px]"
+                                    className="flex items-start gap-2 text-xs leading-snug text-slate-700"
                                 >
-                                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+                                    <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-emerald-600" />
                                     <span>{bullet}</span>
                                 </li>
                             ))}
                         </ul>
 
-                        <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-slate-900/10 pt-3">
-                            <span className="mr-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                                Tech:
-                            </span>
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-900/10 pt-2.5">
                             {visibleTech.map((tech) => (
                                 <span
                                     key={tech}
@@ -333,7 +314,7 @@ export default function ExperienceSection() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="relative mt-4 overflow-hidden rounded-2xl border border-indigo-200/70 bg-white p-4 shadow-xs sm:p-5"
+                className="relative mt-3 overflow-hidden rounded-xl border border-indigo-200/70 bg-white p-3.5 shadow-xs sm:p-4"
             >
                 <div className="absolute inset-y-0 left-0 w-1 bg-indigo-600" />
                 <div className="flex flex-col gap-3 pl-2 sm:flex-row sm:items-center sm:justify-between">

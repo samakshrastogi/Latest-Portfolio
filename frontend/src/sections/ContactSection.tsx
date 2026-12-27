@@ -62,7 +62,7 @@ export default function ContactSection() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-slate-900/10 bg-white shadow-md lg:grid-cols-[0.95fr_1.05fr]"
+                className="grid w-full overflow-hidden rounded-3xl border border-slate-900/10 bg-white shadow-md lg:grid-cols-[0.95fr_1.05fr]"
             >
                 {/* LEFT: AVAILABILITY & ROLE CARD */}
                 <div className="relative flex flex-col justify-between bg-linear-to-br from-slate-950 via-indigo-950 to-slate-900 p-6 text-white sm:p-8">
@@ -88,23 +88,7 @@ export default function ContactSection() {
                             Seeking Software Engineer, Backend, or Full-Stack roles where I can apply 11 months of Nokia experience and ship resilient AI-driven systems.
                         </p>
 
-                        <div className="mt-5 grid grid-cols-3 gap-2">
-                            {[
-                                { value: "7+", label: "AI Engines" },
-                                { value: "11 Mos", label: "Nokia Exp" },
-                                { value: "100+", label: "Endpoints" },
-                            ].map((s) => (
-                                <div
-                                    key={s.label}
-                                    className="rounded-xl border border-white/15 bg-white/10 px-2 py-2 text-center"
-                                >
-                                    <p className="text-sm font-black text-white sm:text-base">{s.value}</p>
-                                    <p className="text-[9.5px] font-semibold text-slate-300">{s.label}</p>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div className="mt-4 space-y-2 text-xs text-slate-200">
+                        <div className="mt-5 space-y-2 text-xs text-slate-200">
                             <div className="flex items-center gap-2.5">
                                 <MapPin size={14} className="shrink-0 text-cyan-300" />
                                 <span>Gurugram, India · Open to Remote / Relocation</span>
@@ -169,21 +153,16 @@ export default function ContactSection() {
                         </a>
 
                         {/* PRE-FILLED TOPIC STARTERS */}
-                        <div className="mt-4">
-                            <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                                Quick email starters
-                            </p>
-                            <div className="flex flex-wrap gap-1.5">
-                                {quickTopics.map((topic) => (
-                                    <a
-                                        key={topic.label}
-                                        href={`mailto:${EMAIL}?subject=${encodeURIComponent(topic.subject)}`}
-                                        className="rounded-full border border-slate-900/10 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
-                                    >
-                                        {topic.label}
-                                    </a>
-                                ))}
-                            </div>
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                            {quickTopics.map((topic) => (
+                                <a
+                                    key={topic.label}
+                                    href={`mailto:${EMAIL}?subject=${encodeURIComponent(topic.subject)}`}
+                                    className="rounded-full border border-slate-900/10 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                                >
+                                    {topic.label}
+                                </a>
+                            ))}
                         </div>
                     </div>
 

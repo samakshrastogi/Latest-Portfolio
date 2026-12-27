@@ -1,5 +1,4 @@
-﻿import { AnimatePresence, motion } from "framer-motion";
-import { Search, X } from "lucide-react";
+﻿import { motion } from "framer-motion";
 import SectionWrapper from "../components/SectionWrapper";
 import SectionHeader from "../components/SectionHeader";
 import { useState, type ReactNode } from "react";
@@ -76,6 +75,18 @@ const categoryMeta: Record<string, { icon: ReactNode; badge: string; title: stri
         title: "text-cyan-700",
         bar: "bg-cyan-500",
     },
+    "ai-automation": {
+        icon: <FaBrain />,
+        badge: "bg-violet-500/12 text-violet-700 ring-violet-200",
+        title: "text-violet-700",
+        bar: "bg-violet-500",
+    },
+    "auth-security": {
+        icon: <FaLock />,
+        badge: "bg-rose-500/12 text-rose-700 ring-rose-200",
+        title: "text-rose-700",
+        bar: "bg-rose-500",
+    },
     "engineering-automation": {
         icon: <FaBrain />,
         badge: "bg-violet-500/12 text-violet-700 ring-violet-200",
@@ -140,7 +151,7 @@ const categoryMeta: Record<string, { icon: ReactNode; badge: string; title: stri
 
 const corePillars = [
     {
-        title: "Backend & APIs",
+        title: "Core Backend",
         stack: "Python · Django / DRF · Node.js",
         proof: "100+ REST endpoints, RBAC, approval workflows & background queues shipped at Nokia.",
         icon: <FaServer size={16} />,
@@ -324,11 +335,6 @@ function SkillChip({
         <div className={className} title={proof ? `Used in production at ${proof}` : undefined}>
             <SkillIcon skill={skill} />
             <span className="whitespace-nowrap">{skill}</span>
-            {proof && (
-                <span className="rounded bg-indigo-100/80 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-indigo-700">
-                    {proof}
-                </span>
-            )}
         </div>
     );
 }
@@ -337,25 +343,12 @@ function SkillChip({
 
 export default function SkillsSection() {
     const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
-    const [activeCategory, setActiveCategory] = useState<string>("all");
-    const [searchQuery, setSearchQuery] = useState<string>("");
 
     const skills: SkillGroup[] = [...skillData].sort((a, b) => {
         const posA = a.position ?? 9999;
         const posB = b.position ?? 9999;
         return posA - posB;
     });
-
-    const normalizedQuery = searchQuery.trim().toLowerCase();
-    const filteredSkills = skills
-        .filter((group) => activeCategory === "all" || group.id === activeCategory)
-        .map((group) => ({
-            ...group,
-            items: normalizedQuery
-                ? group.items.filter((item) => item.toLowerCase().includes(normalizedQuery))
-                : group.items,
-        }))
-        .filter((group) => !normalizedQuery || group.items.length > 0);
 
     const toggleGroup = (id: string) => {
         setExpandedGroups((current) => ({
@@ -368,15 +361,13 @@ export default function SkillsSection() {
         <SectionWrapper id="skills" variant="indigo">
 
             <SectionHeader
-                eyebrow="Tech Stack"
-                icon={<FaLayerGroup size={12} />}
                 title="Skills & Expertise"
                 subtitle="Technologies and tools I use to build scalable production systems."
                 className="mb-5 sm:mb-7"
             />
 
             {/* ================= 3 CORE STRENGTH PILLARS ================= */}
-            <div className="mx-auto mb-5 grid max-w-7xl gap-2.5 sm:grid-cols-3 sm:gap-3">
+            <div className="mb-5 grid w-full gap-2.5 sm:grid-cols-3 sm:gap-3">
                 {corePillars.map((pillar) => (
                     <motion.div
                         key={pillar.title}
@@ -399,147 +390,86 @@ export default function SkillsSection() {
                 ))}
             </div>
 
-            {/* ================= FILTER TABS + QUICK SEARCH ================= */}
-            <div className="mx-auto mb-4 flex max-w-7xl flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex flex-wrap items-center gap-2">
-                    <button
-                        type="button"
-                        onClick={() => setActiveCategory("all")}
-                        className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                            activeCategory === "all"
-                                ? "bg-slate-950 text-white shadow-sm"
-                                : "border border-slate-900/10 bg-white text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
-                        }`}
-                    >
-                        All ({skills.length})
-                    </button>
-                    {skills.map((group) => (
-                        <button
-                            type="button"
+            {/* ================= 3-COLUMN BALANCED GRID (DB + DEV TOOLS STACKED IN SAME SLOT) ================= */}
+            {(() => {
+                const byId = (id: string) => skills.find((g) => g.id === id);
+                const topRow = ["programming-languages", "backend-apis", "frontend-technologies"]
+                    .map(byId)
+                    .filter((g): g is SkillGroup => Boolean(g));
+                const aiCard = byId("ai-automation");
+                const authCard = byId("auth-security");
+                const dbCard = byId("databases-caching");
+                const devCard = byId("development-tools");
+
+                const renderCard = (group: SkillGroup, extraClass = "") => {
+                    const meta = categoryMeta[group.id] ?? {
+                        icon: <FaLayerGroup />,
+                        badge: "bg-indigo-500/12 text-indigo-700 ring-indigo-200",
+                        title: "text-indigo-700",
+                        bar: "bg-indigo-500",
+                    };
+                    const isExpanded = expandedGroups[group.id] ?? false;
+                    const visibleSkills = isExpanded
+                        ? group.items
+                        : group.items.slice(0, INITIAL_VISIBLE_SKILLS);
+                    const hiddenCount = group.items.length - visibleSkills.length;
+
+                    return (
+                        <div
                             key={group.id}
-                            onClick={() => setActiveCategory(group.id)}
-                            className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                                activeCategory === group.id
-                                    ? "bg-indigo-600 text-white shadow-sm"
-                                    : "border border-slate-900/10 bg-white text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
-                            }`}
+                            className={`group relative flex flex-col overflow-hidden rounded-xl border border-slate-900/10 bg-white shadow-xs transition duration-300 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md ${extraClass}`}
                         >
-                            {group.category}
-                        </button>
-                    ))}
-                </div>
+                            <div className={`absolute inset-x-0 top-0 h-[3px] ${meta.bar} opacity-75`} />
 
-                <div className="relative w-full lg:w-64">
-                    <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                    <input
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Filter skills (DRF, Redis…)"
-                        aria-label="Filter skills"
-                        className="w-full rounded-full border border-slate-900/10 bg-white py-1.5 pl-9 pr-8 text-xs font-medium text-slate-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
-                    />
-                    {searchQuery && (
-                        <button
-                            type="button"
-                            onClick={() => setSearchQuery("")}
-                            aria-label="Clear skill search"
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                        >
-                            <X size={12} />
-                        </button>
-                    )}
-                </div>
-            </div>
+                            <div className="mb-2.5 flex items-center gap-2.5">
+                                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm ring-1 ${meta.badge}`}>
+                                    {meta.icon}
+                                </span>
+                                <h3 className={`truncate text-sm font-black sm:text-base ${meta.title}`}>
+                                    {group.category}
+                                </h3>
+                            </div>
 
-            {/* ================= GRID ================= */}
-            {filteredSkills.length === 0 ? (
-                <div className="mx-auto max-w-md rounded-2xl border border-slate-900/10 bg-white p-6 text-center text-xs font-medium text-slate-500">
-                    No skills match &ldquo;{searchQuery}&rdquo;.{" "}
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setSearchQuery("");
-                            setActiveCategory("all");
-                        }}
-                        className="font-bold text-indigo-600 hover:underline"
-                    >
-                        Reset filters
-                    </button>
-                </div>
-            ) : (
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={`${activeCategory}-${normalizedQuery}`}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.18 }}
-                        className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-3"
-                    >
-                        {filteredSkills.map((group) => {
-                            const meta = categoryMeta[group.id] ?? {
-                                icon: <FaLayerGroup />,
-                                badge: "bg-indigo-500/12 text-indigo-700 ring-indigo-200",
-                                title: "text-indigo-700",
-                                bar: "bg-indigo-500",
-                            };
-                            const isExpanded = expandedGroups[group.id] ?? false;
-                            const visibleSkills =
-                                isExpanded || normalizedQuery
-                                    ? group.items
-                                    : group.items.slice(0, INITIAL_VISIBLE_SKILLS);
-                            const hiddenCount = group.items.length - visibleSkills.length;
+                            <div className="flex flex-wrap gap-2">
+                                {visibleSkills.map((skill) => (
+                                    <SkillChip key={skill} skill={skill} />
+                                ))}
+                            </div>
 
-                            return (
-                                <div
-                                    key={group.id}
-                                    className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 bg-white p-3.5 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md sm:p-4"
+                            {group.items.length > INITIAL_VISIBLE_SKILLS && (
+                                <button
+                                    type="button"
+                                    aria-expanded={isExpanded}
+                                    onClick={() => toggleGroup(group.id)}
+                                    className="mt-auto inline-flex min-h-7 w-fit items-center justify-center rounded-lg border border-slate-900/10 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 transition hover:border-indigo-300 hover:bg-indigo-50"
+                                    style={{ marginTop: "0.75rem" }}
                                 >
-                                    <div className={`absolute inset-x-0 top-0 h-[3px] ${meta.bar} opacity-75`} />
+                                    {isExpanded ? "Show less" : `Show ${hiddenCount} more`}
+                                </button>
+                            )}
+                        </div>
+                    );
+                };
 
-                                    {/* Category */}
-                                    <div className="mb-3 flex items-center justify-between gap-2">
-                                        <div className="flex min-w-0 items-center gap-2.5">
-                                            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm ring-1 ${meta.badge}`}>
-                                                {meta.icon}
-                                            </span>
-                                            <h3 className={`truncate text-sm font-black sm:text-base ${meta.title}`}>
-                                                {group.category}
-                                            </h3>
-                                        </div>
+                return (
+                    <div className="space-y-3 sm:space-y-3.5">
+                        {/* Row 1: 3 Cards */}
+                        <div className="grid w-full grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-3">
+                            {topRow.map((g) => renderCard(g, "h-full p-3.5 sm:p-4"))}
+                        </div>
 
-                                        <span className="shrink-0 rounded-full border border-slate-900/10 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-600">
-                                            {group.items.length}
-                                        </span>
-                                    </div>
-
-                                    {/* Skills */}
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {visibleSkills.map((skill) => (
-                                            <SkillChip key={skill} skill={skill} />
-                                        ))}
-                                    </div>
-
-                                    {!normalizedQuery && group.items.length > INITIAL_VISIBLE_SKILLS && (
-                                        <button
-                                            type="button"
-                                            aria-expanded={isExpanded}
-                                            onClick={() => toggleGroup(group.id)}
-                                            className="mt-auto inline-flex min-h-7 w-fit items-center justify-center rounded-lg border border-slate-900/10 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 transition hover:border-indigo-300 hover:bg-indigo-50"
-                                            style={{ marginTop: "0.75rem" }}
-                                        >
-                                            {isExpanded
-                                                ? "Show less"
-                                                : `Show ${hiddenCount} more`}
-                                        </button>
-                                    )}
-                                </div>
-                            );
-                        })}
-                    </motion.div>
-                </AnimatePresence>
-            )}
+                        {/* Row 2: 3 Columns — Databases & Development Tools tightly stacked in column 3 */}
+                        <div className="grid w-full grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-3">
+                            {aiCard && renderCard(aiCard, "h-full p-3.5 sm:p-4")}
+                            {authCard && renderCard(authCard, "h-full p-3.5 sm:p-4")}
+                            <div className="flex flex-col gap-2.5">
+                                {dbCard && renderCard(dbCard, "flex-1 px-3.5 py-2.5")}
+                                {devCard && renderCard(devCard, "flex-1 px-3.5 py-2.5")}
+                            </div>
+                        </div>
+                    </div>
+                );
+            })()}
         </SectionWrapper>
     );
 }

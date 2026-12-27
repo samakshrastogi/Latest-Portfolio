@@ -141,10 +141,7 @@ const cards = [
     },
 ];
 
-const shipSteps = ["Design", "Build API", "Secure (RBAC/JWT)", "Automate", "Deploy & Monitor"];
-
 type SystemCardProps = {
-    index: string;
     title: string;
     subtitle: string;
     icon: ReactNode;
@@ -178,7 +175,7 @@ function CountUpStat({ value }: { value: string }) {
     }, [isInView, hasNum, target]);
 
     return (
-        <p ref={ref} className="text-2xl font-black text-slate-950 sm:text-3xl">
+        <p ref={ref} className="text-xl font-black leading-tight text-slate-950 sm:text-2xl">
             {hasNum ? `${display}${suffix}` : value}
         </p>
     );
@@ -195,29 +192,31 @@ export default function SystemsSection() {
                 icon={<Layers3 size={13} />}
                 title="Systems & Impact"
                 subtitle="Practical backend architecture, APIs, and product systems shipped with measurable outcomes."
-                className="mb-6 sm:mb-8"
+                className="mb-4 sm:mb-5"
             />
 
-            {/* 4 CRISP METRIC CARDS */}
+            {/* 4 COMPACT HORIZONTAL METRIC CARDS */}
             <motion.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
-                className="mb-5 grid grid-cols-2 gap-2.5 sm:mb-6 sm:grid-cols-4 sm:gap-3.5"
+                variants={{ visible: { transition: { staggerChildren: 0.05 } } }}
+                className="mb-3.5 grid grid-cols-2 gap-2.5 sm:mb-4 sm:grid-cols-4 sm:gap-3"
             >
                 {stats.map((stat) => (
                     <motion.div
                         key={stat.label}
                         variants={fadeUp}
-                        className="flex flex-col items-center rounded-2xl border border-slate-900/10 bg-white p-3.5 text-center shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-sm sm:p-4"
+                        className="flex items-center gap-3 rounded-xl border border-slate-900/10 bg-white px-3.5 py-2.5 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-sm"
                     >
-                        <span className={`mb-2 grid h-9 w-9 place-items-center rounded-xl border text-sm ${stat.accent}`}>
+                        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-sm ${stat.accent}`}>
                             {stat.icon}
                         </span>
-                        <CountUpStat value={stat.value} />
-                        <p className="mt-0.5 text-xs font-bold text-slate-800">{stat.label}</p>
-                        <p className="text-[10px] font-medium text-slate-500">{stat.sub}</p>
+                        <div className="min-w-0 text-left">
+                            <CountUpStat value={stat.value} />
+                            <p className="truncate text-[11px] font-bold text-slate-800">{stat.label}</p>
+                            <p className="truncate text-[9.5px] font-medium text-slate-500">{stat.sub}</p>
+                        </div>
                     </motion.div>
                 ))}
             </motion.div>
@@ -228,15 +227,12 @@ export default function SystemsSection() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="mx-auto mb-5 max-w-4xl rounded-2xl border border-slate-900/10 bg-white p-4 shadow-xs sm:mb-6 sm:p-5"
+                className="mb-3.5 w-full rounded-xl border border-slate-900/10 bg-white p-3 shadow-xs sm:mb-4 sm:p-3.5"
             >
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-black text-indigo-700 sm:text-base">
+                <div className="mb-2 flex items-center justify-center">
+                    <h3 className="text-xs font-black uppercase tracking-wider text-indigo-700">
                         System Flow
                     </h3>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Hover or click a layer to inspect
-                    </span>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:flex-nowrap sm:gap-2.5 sm:text-sm">
@@ -294,26 +290,11 @@ export default function SystemsSection() {
                     <SystemCard key={card.title} {...card} />
                 ))}
             </div>
-
-            {/* HOW I SHIP MICRO-STRIP */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-slate-900/10 bg-white/90 px-4 py-2.5 text-[11px] font-bold text-slate-600">
-                <span className="mr-1 text-[10px] font-black uppercase tracking-wider text-indigo-700">
-                    How I Ship:
-                </span>
-                {shipSteps.map((step, i) => (
-                    <span key={step} className="inline-flex items-center gap-2">
-                        <span className="text-slate-800">{step}</span>
-                        {i < shipSteps.length - 1 && (
-                            <FaArrowRight className="text-[9px] text-indigo-400" />
-                        )}
-                    </span>
-                ))}
-            </div>
         </SectionWrapper>
     );
 }
 
-function SystemCard({ index, title, subtitle, icon, accent, items }: SystemCardProps) {
+function SystemCard({ title, subtitle, icon, accent, items }: SystemCardProps) {
     return (
         <motion.div
             variants={fadeUp}
@@ -321,26 +302,22 @@ function SystemCard({ index, title, subtitle, icon, accent, items }: SystemCardP
             whileInView="visible"
             viewport={{ once: true }}
             whileHover={{ y: -4 }}
-            className="group relative overflow-hidden rounded-2xl border border-slate-900/10 bg-white p-4 shadow-xs transition duration-300 hover:border-indigo-300 hover:shadow-md sm:p-5"
+            className="group relative overflow-hidden rounded-xl border border-slate-900/10 bg-white p-3.5 shadow-xs transition duration-300 hover:border-indigo-300 hover:shadow-md sm:p-4"
         >
             <div className={`absolute inset-x-0 top-0 h-[3px] ${accent.bar} opacity-80`} />
 
-            <div className={`absolute right-4 top-4 rounded-full border px-2 py-0.5 text-[10px] font-black ${accent.pill}`}>
-                {index}
-            </div>
-
             <div className="relative">
                 <div className="mb-2 flex items-center gap-2.5">
-                    <span className={`grid h-9 w-9 place-items-center rounded-xl border text-sm ${accent.badge}`}>
+                    <span className={`grid h-8 w-8 place-items-center rounded-lg border text-sm ${accent.badge}`}>
                         {icon}
                     </span>
-                    <div className="min-w-0 pr-10">
-                        <h3 className="text-base font-black text-slate-950 sm:text-lg">{title}</h3>
-                        <p className="text-[11px] font-medium text-slate-500">{subtitle}</p>
+                    <div className="min-w-0">
+                        <h3 className="text-sm font-black text-slate-950 sm:text-base">{title}</h3>
+                        <p className="text-[10.5px] font-medium text-slate-500">{subtitle}</p>
                     </div>
                 </div>
 
-                <ul className="mt-3.5 space-y-2 text-xs text-slate-700 sm:text-[13px]">
+                <ul className="mt-2.5 space-y-1.5 text-xs text-slate-700">
                     {items.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                             <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] ${accent.check}`}>
