@@ -25,7 +25,7 @@ export default function ProjectsSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     className="mt-2 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-600 bg-clip-text text-2xl font-black text-transparent sm:text-4xl md:text-5xl"
                 >
-                    SK Workspace — AI-Powered Full-Stack SaaS Platform
+                    SK Hub — AI-Powered Full-Stack SaaS Platform
                 </motion.h2>
                 <motion.p
                     initial={{ opacity: 0, y: 10 }}
@@ -298,7 +298,7 @@ function ProjectVisual({ project }: { project: Project }) {
                     {project.live && scale > 0 && (
                         <iframe
                             src={project.live}
-                            title="SK Workspace Live Desktop Preview"
+                            title="SK Hub Live Desktop Preview"
                             onLoad={() => setIframeLoaded(true)}
                             className="absolute top-0 left-0 border-0"
                             style={{

@@ -1,4 +1,4 @@
-﻿import { motion } from "framer-motion";
+import { motion } from "framer-motion";
 import MagneticButton from "../components/MagneticButton";
 import { Download } from "lucide-react";
 import { TypeAnimation } from "react-type-animation";
@@ -100,7 +100,7 @@ export default function HeroSection() {
                     <div className="mt-5 flex items-start gap-2.5 text-xs text-emerald-700 sm:mt-6 sm:items-center sm:gap-3 sm:text-base">
                         <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400 animate-pulse sm:mt-0"></span>
                         <span className="min-w-0 leading-relaxed">
-                            Currently building: SK Workspace (AI-Powered Full-Stack SaaS Platform)
+                            Currently building: SK Hub (AI-Powered Full-Stack SaaS Platform)
                         </span>
                     </div>
 
@@ -195,7 +195,7 @@ function ProfileImage() {
                         />
                         <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/95 px-3.5 py-1.5 text-[11px] font-black text-slate-800 shadow-lg backdrop-blur-md sm:text-xs">
                             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                            Building SK Workspace
+                            Building SK Hub
                         </div>
                     </div>
 

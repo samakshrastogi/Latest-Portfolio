@@ -107,7 +107,7 @@ export const skills: SkillGroup[] = [
 export const projects: Project[] = [
     {
         id: "sk-workspace",
-        title: "SK Workspace",
+        title: "SK Hub",
         category: "AI-Powered Full-Stack SaaS Platform",
         description:
             "Developed a unified workspace integrating video automation, website diagnostics, business operations, exam preparation, and AI-powered workflows using modular Next.js 16 and React 19 applications.",
