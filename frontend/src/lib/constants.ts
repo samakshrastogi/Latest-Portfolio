@@ -589,7 +589,7 @@ export const certificates: Certificate[] = [
         badge: "Hackathon",
         description: "Certificate of Appreciation for contributing to the Inter-departmental Hackathon Event.",
         image: "/images/certificates/tachathon-2k25.jpeg",
-        orientation: "portrait",
+        orientation: "landscape",
     },
     {
         id: "career-sprint-2k24",
@@ -601,7 +601,7 @@ export const certificates: Certificate[] = [
         badge: "Appreciation",
         description: "Recognized for outstanding contribution in the Inter-Departmental Placement Challenge.",
         image: "/images/certificates/career-sprint-2k24.jpeg",
-        orientation: "portrait",
+        orientation: "landscape",
     },
     {
         id: "thinknext-mern-stack",
@@ -637,7 +637,7 @@ export const certificates: Certificate[] = [
         badge: "Appreciation",
         description: "Certificate of Appreciation for contribution to the Inter-departmental Group Discussion Talkathon.",
         image: "/images/certificates/gd-talkathon-2024.jpeg",
-        orientation: "portrait",
+        orientation: "landscape",
     },
     {
         id: "literature-fest-coordination-2024",
@@ -649,7 +649,7 @@ export const certificates: Certificate[] = [
         badge: "Coordinator",
         description: "Certificate of Coordination for organizing and supporting the Literature Festival.",
         image: "/images/certificates/literature-fest-coordination-2024.jpeg",
-        orientation: "portrait",
+        orientation: "landscape",
     },
     {
         id: "literature-workshop-poet-writing-2024",
@@ -661,7 +661,7 @@ export const certificates: Certificate[] = [
         badge: "Workshop",
         description: "Certificate of Participation for attending the Poet Writing literature workshop.",
         image: "/images/certificates/literature-workshop-poet-writing-2024.jpeg",
-        orientation: "portrait",
+        orientation: "landscape",
     },
     {
         id: "parivartan-2k23",
@@ -673,7 +673,7 @@ export const certificates: Certificate[] = [
         badge: "Organizer",
         description: "Certificate of Appreciation for helping organize the National Techno Cultural Fest.",
         image: "/images/certificates/parivartan-2k23.jpeg",
-        orientation: "portrait",
+        orientation: "landscape",
     },
     {
         id: "gd-everest-2k23",
@@ -685,7 +685,7 @@ export const certificates: Certificate[] = [
         badge: "Appreciation",
         description: "Certificate of Appreciation for contribution in the Inter-departmental Group Discussion Competition.",
         image: "/images/certificates/gd-everest-2k23.jpeg",
-        orientation: "portrait",
+        orientation: "landscape",
     },
     {
         id: "national-science-day-2k23",
@@ -697,6 +697,6 @@ export const certificates: Certificate[] = [
         badge: "Project",
         description: "Participated in the Applied Sciences – BEE Project competition on National Science Day.",
         image: "/images/certificates/national-science-day-2k23.jpeg",
-        orientation: "portrait",
+        orientation: "landscape",
     },
 ];
